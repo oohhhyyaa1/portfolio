@@ -13,7 +13,6 @@
   <link rel="icon" href="https://emojiapi.dev/api/v1/1f431/64.png" type="image/png" />
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-
   <style>
     html {
       scroll-behavior: smooth;
@@ -24,6 +23,17 @@
       --accent: #ffb3c6;
       --text-color: #333;
       --card-bg: #fff0f5;
+      --modal-bg: #fff;
+      --btn-close-filter: invert(0);
+    }
+
+    /* Dark mode variables */
+    .dark-mode {
+      --bg-color: #1a1a1a;
+      --card-bg: #333;
+      --text-color: #f5f5f5;
+      --modal-bg: #2d2d2d;
+      --btn-close-filter: invert(1);
     }
 
     body {
@@ -31,12 +41,6 @@
       background-color: var(--bg-color);
       color: var(--text-color);
       transition: all 0.3s ease-in-out;
-    }
-
-    .dark-mode {
-      --bg-color: #1a1a1a;
-      --card-bg: #333;
-      --text-color: #f5f5f5;
     }
 
     .dark-mode-glow {
@@ -169,13 +173,6 @@
       text-decoration: none;
     }
 
-    /* .navbar,
-      footer {
-        background-color: var(--card-bg);
-        color: var(--text-color);
-        transition: background-color 0.3s ease, color 0.3s ease;
-      } */
-
     #toggleMode {
       margin-left: 1rem;
     }
@@ -193,6 +190,32 @@
     footer small {
       color: var(--text-color);
     }
+
+    /* Modal styles */
+    .modal-content {
+      background-color: var(--modal-bg);
+      color: var(--text-color);
+      border-radius: 20px;
+    }
+
+    .modal-header {
+      border-bottom: 2px dashed var(--accent);
+    }
+
+    .modal-footer {
+      border-top: 2px dashed var(--accent);
+    }
+
+    .btn-close {
+      filter: var(--btn-close-filter);
+      opacity: 1;
+    }
+
+    .skill-modal-img {
+      width: 100px;
+      margin: 0 auto 20px;
+      display: block;
+    }
   </style>
 </head>
 
@@ -205,7 +228,6 @@
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- 🔥 THIS is the collapsible div you need -->
       <div class="collapse navbar-collapse" id="navbarContent">
         <ul class="navbar-nav me-3 ms-auto">
           <li class="nav-item">
@@ -225,7 +247,6 @@
     </div>
   </nav>
 
-
   <div class="container">
     <header class="mb-5 text-center">
       <div class="d-flex flex-column align-items-center justify-content-center gap-3">
@@ -237,7 +258,7 @@
             class="rounded-circle border border-5 border-danger mt-4 shadow-lg" width="160" height="160"
             style="animation: float 3s ease-in-out infinite" />
           <div class="fst-italic mt-2" style="font-size: 1.2rem; color: #ff0909">
-            (Yes, that's not me, but wouldn’t it be awesome if it was?)
+            (Yes, that's not me, but wouldn't it be awesome if it was?)
           </div>
         </div>
       </div>
@@ -251,7 +272,7 @@
       <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center">
         <!-- HTML -->
         <div class="col">
-          <div class="card h-100 border-0 shadow-sm text-center p-3 hover-glow skill-card">
+          <div class="card h-100 border-0 shadow-sm text-center p-3 hover-glow skill-card" data-bs-toggle="modal" data-bs-target="#htmlModal">
             <img src="https://img.icons8.com/color/96/000000/html-5--v1.png" class="mx-auto" width="60"
               alt="HTML icon" />
             <div class="card-body">
@@ -263,7 +284,7 @@
 
         <!-- CSS -->
         <div class="col">
-          <div class="card h-100 border-0 shadow-sm text-center p-3 hover-glow skill-card">
+          <div class="card h-100 border-0 shadow-sm text-center p-3 hover-glow skill-card" data-bs-toggle="modal" data-bs-target="#cssModal">
             <img src="https://img.icons8.com/color/96/000000/css3.png" class="mx-auto" width="60" alt="CSS icon" />
             <div class="card-body">
               <h5 class="card-title">CSS</h5>
@@ -276,13 +297,13 @@
 
         <!-- JavaScript -->
         <div class="col">
-          <div class="card h-100 border-0 shadow-sm text-center p-3 hover-glow skill-card">
+          <div class="card h-100 border-0 shadow-sm text-center p-3 hover-glow skill-card" data-bs-toggle="modal" data-bs-target="#jsModal">
             <img src="https://img.icons8.com/color/96/000000/javascript--v1.png" class="mx-auto" width="60"
               alt="JavaScript icon" />
             <div class="card-body">
               <h5 class="card-title">JavaScript</h5>
               <p class="card-text">
-                I once made a button say “Hello World.” Instant legend.
+                I once made a button say "Hello World." Instant legend.
               </p>
             </div>
           </div>
@@ -290,7 +311,7 @@
 
         <!-- Figma -->
         <div class="col">
-          <div class="card h-100 border-0 shadow-sm text-center p-3 hover-glow skill-card">
+          <div class="card h-100 border-0 shadow-sm text-center p-3 hover-glow skill-card" data-bs-toggle="modal" data-bs-target="#figmaModal">
             <img src="https://img.icons8.com/color/96/000000/figma--v1.png" class="mx-auto" width="60"
               alt="Figma icon" />
             <div class="card-body">
@@ -305,7 +326,7 @@
 
         <!-- WordPress -->
         <div class="col">
-          <div class="card h-100 border-0 shadow-sm text-center p-3 hover-glow skill-card">
+          <div class="card h-100 border-0 shadow-sm text-center p-3 hover-glow skill-card" data-bs-toggle="modal" data-bs-target="#wpModal">
             <img src="https://img.icons8.com/color/96/000000/wordpress.png" class="mx-auto" width="60"
               alt="WordPress icon" />
             <div class="card-body">
@@ -319,7 +340,7 @@
 
         <!-- PHP -->
         <div class="col">
-          <div class="card h-100 border-0 shadow-sm text-center p-3 hover-glow skill-card">
+          <div class="card h-100 border-0 shadow-sm text-center p-3 hover-glow skill-card" data-bs-toggle="modal" data-bs-target="#phpModal">
             <img src="https://img.icons8.com/officel/96/000000/php-logo.png" class="mx-auto" width="60"
               alt="PHP icon" />
             <div class="card-body">
@@ -385,13 +406,13 @@
       Whether it's about work, memes, or cat pics, I'm always down to chat!
     </p>
     <div class="d-flex flex-wrap justify-content-center gap-4">
-      <a href="mailto:xyz@email.com" class="contact-link" target="_blank">
+      <a href="mailto:rayyananwar000@email.com" class="contact-link" target="_blank">
         <i class="fas fa-envelope"></i> Email
       </a>
       <a href="https://www.linkedin.com/in/xyz/" class="contact-link" target="_blank">
         <i class="fab fa-linkedin"></i> LinkedIn
       </a>
-      <a href="https://github.com/xyz" class="contact-link" target="_blank">
+      <a href="https://github.com/RAYYAN-HTML" class="contact-link" target="_blank">
         <i class="fab fa-github"></i> GitHub
       </a>
       <a href="https://twitter.com/xyz" class="contact-link" target="_blank">
@@ -417,7 +438,159 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- MODALS SECTION -->
+  
+  <!-- HTML Modal -->
+  <div class="modal fade" id="htmlModal" tabindex="-1" aria-labelledby="htmlModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="htmlModalLabel">HTML Mastery</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img src="https://img.icons8.com/color/96/000000/html-5--v1.png" class="skill-modal-img" alt="HTML icon">
+          <p>I don't just write HTML, I <em>speak</em> it fluently. From semantic structure to div-nesting ninja techniques, I've got it all covered.</p>
+          <ul class="text-start">
+            <li>Semantic HTML5 expert</li>
+            <li>Div summoning champion 2023</li>
+            <li>Can center a div with my eyes closed</li>
+            <li>Accessibility advocate</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CSS Modal -->
+  <div class="modal fade" id="cssModal" tabindex="-1" aria-labelledby="cssModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="cssModalLabel">CSS Wizardry</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img src="https://img.icons8.com/color/96/000000/css3.png" class="skill-modal-img" alt="CSS icon">
+          <p>I make CSS do things that would make Bootstrap blush. Transitions, transforms, and animations are my playground.</p>
+          <ul class="text-start">
+            <li>Flexbox and Grid ninja</li>
+            <li>Animation enthusiast</li>
+            <li>Variables? I call them CSS superpowers</li>
+            <li>Can debug alignment issues in my sleep</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modal -->
+  <div class="modal fade" id="jsModal" tabindex="-1" aria-labelledby="jsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="jsModalLabel">JavaScript Jedi</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img src="https://img.icons8.com/color/96/000000/javascript--v1.png" class="skill-modal-img" alt="JavaScript icon">
+          <p>From simple scripts to complex applications, I make the web interactive and fun. My console.log() game is strong.</p>
+          <ul class="text-start">
+            <li>ES6+ syntax master</li>
+            <li>Promise keeper (literally)</li>
+            <li>Async/await aficionado</li>
+            <li>Can fix your "this" binding issues</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Figma Modal -->
+  <div class="modal fade" id="figmaModal" tabindex="-1" aria-labelledby="figmaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="figmaModalLabel">Figma Artist</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img src="https://img.icons8.com/color/96/000000/figma--v1.png" class="skill-modal-img" alt="Figma icon">
+          <p>I create designs that make developers both excited and slightly nervous. Prototypes are my love language.</p>
+          <ul class="text-start">
+            <li>UI/UX design enthusiast</li>
+            <li>Component and style guide creator</li>
+            <li>Prototyping pro</li>
+            <li>Can make anything look good with enough shadows</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WordPress Modal -->
+  <div class="modal fade" id="wpModal" tabindex="-1" aria-labelledby="wpModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="wpModalLabel">WordPress Whisperer</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img src="https://img.icons8.com/color/96/000000/wordpress.png" class="skill-modal-img" alt="WordPress icon">
+          <p>I speak fluent WordPress - from theme customization to plugin development. The admin dashboard is my second home.</p>
+          <ul class="text-start">
+            <li>Theme development expert</li>
+            <li>Plugin customization wizard</li>
+            <li>Can fix the white screen of death</li>
+            <li>Knows all the best caching plugins</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHP Modal -->
+  <div class="modal fade" id="phpModal" tabindex="-1" aria-labelledby="phpModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="phpModalLabel">PHP Sorcerer</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img src="https://img.icons8.com/officel/96/000000/php-logo.png" class="skill-modal-img" alt="PHP icon">
+          <p>I write PHP that would make Rasmus Lerdorf proud. From simple scripts to complex applications, I've got it covered.</p>
+          <ul class="text-start">
+            <li>Object-oriented programming expert</li>
+            <li>MVC pattern enthusiast</li>
+            <li>Can debug with var_dump() like a pro</li>
+            <li>Knows the difference between == and ===</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     // Ensure the DOM is fully loaded before executing the script
     document.addEventListener("DOMContentLoaded", () => {
@@ -443,7 +616,7 @@
         "🧠 Brain cells loading… Please wait.",
         "🛸 Beep boop. Human detected.",
         "☕ This alert was brewed fresh just for you.",
-        "🎉 You’ve just won… a great experience!",
+        "🎉 You've just won… a great experience!",
         "📸 Say cheese! You're on the internet now.",
         "🌌 Welcome to the aesthetic zone.",
         "🤖 Beep! Your visit has been logged into the mainframe.",
@@ -465,9 +638,9 @@
           text: randomMsg,
           icon: "info",
           confirmButtonText: "Let's go!",
-          background: "#fff0f5",
-          color: "#333",
-          confirmButtonColor: "#ffb3c6",
+          background: "var(--card-bg)",
+          color: "var(--text-color)",
+          confirmButtonColor: "var(--accent)",
           customClass: {
             popup: "rounded-4 shadow",
           },
@@ -479,21 +652,41 @@
 
       // Start the continuous funky messages
       showFunkyMessage();
-    });
 
-    // Toggle mode event listener
-    document.getElementById("toggleMode").addEventListener("click", () => {
-      Swal.fire({
-        title: "✨ Mode switched!",
-        text: "Hope your eyes like this one better.",
-        icon: "success",
-        timer: 1800,
-        showConfirmButton: false,
+      // Dark mode toggle
+      const toggleMode = document.getElementById('toggleMode');
+      toggleMode.addEventListener('click', function() {
+        document.body.classList.toggle('dark-mode');
+        
+        // Show notification
+        Swal.fire({
+          title: "✨ Mode switched!",
+          text: "Hope your eyes like this one better.",
+          icon: "success",
+          timer: 1800,
+          showConfirmButton: false,
+          background: "var(--card-bg)",
+          color: "var(--text-color)",
+        });
+      });
+
+      // Back to top button
+      const backToTopBtn = document.getElementById('backToTop');
+      window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+          backToTopBtn.style.display = 'block';
+        } else {
+          backToTopBtn.style.display = 'none';
+        }
+      });
+      
+      backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
       });
     });
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
 </body>
-
 </html>

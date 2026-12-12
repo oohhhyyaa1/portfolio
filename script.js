@@ -48,16 +48,31 @@ const PORTFOLIO_DATA = {
   ],
   stack: [
     { category: "Frontend", skills: [
-      { name: "HTML", note: "I use semantic HTML to give pages a clear structure and accessible foundations." },
-      { name: "CSS", note: "I build responsive layouts with Flexbox, Grid, custom properties, and considered interaction states." },
-      { name: "JavaScript", note: "I use modern JavaScript to create interactive interfaces, manage state, and work with browser APIs." }
+      { name: "HTML", note: "Used across web projects to structure accessible pages and application interfaces." },
+      { name: "CSS", note: "Used for responsive layouts, custom visual systems, component styling, and motion. The System32 Vencord theme is a hands-on example." },
+      { name: "JavaScript", note: "Used to build browser interactions and dynamic web experiences." },
+      { name: "React", note: "Used in the Expense Tracker project, built from a Create React App foundation." }
+    ]},
+    { category: "Backend & Data", skills: [
+      { name: "PHP", note: "Server-side web development and dynamic application fundamentals." },
+      { name: "Laravel", note: "Used in the Courier Management System repository." },
+      { name: "SQL / MySQL", note: "Database fundamentals for storing and working with application data." }
+    ]},
+    { category: "Java & Apps", skills: [
+      { name: "Java", note: "Used in Android and desktop application projects." },
+      { name: "JavaFX", note: "Used to build the interface for the Smart Lost & Found Recovery System." },
+      { name: "Android", note: "Worked with native Android development in the QuipSwap project." },
+      { name: "Maven", note: "Used to build and run the JavaFX desktop project." }
     ]},
     { category: "Design & CMS", skills: [
-      { name: "Figma", note: "I use Figma to explore layouts, organize interface ideas, and prototype user flows." },
-      { name: "WordPress", note: "I work with WordPress to build and customize content-managed websites." }
+      { name: "Figma", note: "Used to explore layouts, organize interface ideas, and prototype user flows." },
+      { name: "WordPress", note: "Website creation and content management." }
     ]},
-    { category: "Backend", skills: [
-      { name: "PHP", note: "I use PHP for server-side fundamentals, form handling, and dynamic web functionality." }
+    { category: "UI Libraries", skills: [
+      { name: "Bootstrap", note: "A front-end toolkit for responsive layouts and reusable interface components." },
+      { name: "Tailwind CSS", note: "Utility-first styling for building responsive interfaces." },
+      { name: "Swiper.js", note: "A touch-enabled slider and carousel library for web interfaces." },
+      { name: "GoodAlert", note: "A JavaScript alert library used for clearer interface feedback." }
     ]}
   ]
 };

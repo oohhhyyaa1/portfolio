@@ -110,3 +110,19 @@ test("section navigation tracks the active section on scroll", async ({ page }) 
   await page.waitForTimeout(500);
   await expect(page.locator('.main-nav a[href="#experience"]')).toHaveAttribute("aria-current", "location");
 });
+
+test("passes automated WCAG 2.1 A/AA accessibility checks", async ({ page }) => {
+  await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+  const audit = await page.evaluate(async () => {
+    const result = await axe.run(document, {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] }
+    });
+    return result.violations.map(item => ({
+      id: item.id,
+      impact: item.impact,
+      description: item.help,
+      nodes: item.nodes.map(node => ({ target: node.target, summary: node.failureSummary }))
+    }));
+  });
+  expect(audit, JSON.stringify(audit, null, 2)).toEqual([]);
+});

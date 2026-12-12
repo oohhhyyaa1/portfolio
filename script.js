@@ -109,7 +109,12 @@ function bindHover(node,enterVars,leaveVars,cleanups,duration=0.25){
   cleanups.push(()=>{node.removeEventListener("mouseenter",enter);node.removeEventListener("mouseleave",leave);node.removeEventListener("focusin",enter);node.removeEventListener("focusout",leave);});
 }
 function setActiveNav(id){
-  $(".main-nav a").forEach(link=>link.hash===`#${id}`?link.setAttribute("aria-current","location"):link.removeAttribute("aria-current"));
+  $(".main-nav a").forEach(link=>{
+    const active=link.hash===`#${id}`;
+    if(active)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
+    const underline=$(".underline",link);
+    if(underline&&motionReady())gsap.to(underline,{scaleX:active?1:0,duration:0.22,ease:"power2.out"});
+  });
 }
 function setupSectionMotion(id){
   const section=document.getElementById(id); if(!section)return;

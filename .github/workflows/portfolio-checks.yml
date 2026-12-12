@@ -40,6 +40,22 @@ jobs:
       - name: Run desktop, mobile and accessibility smoke tests
         run: npx playwright test tests/portfolio.spec.js --reporter=line
 
+
+      - name: Verify public GitHub Pages deployment
+        continue-on-error: true
+        run: |
+          for attempt in $(seq 1 12); do
+            status=$(curl --location --silent --show-error --output /tmp/deployed-portfolio.html --write-out "%{http_code}" https://oohhhyyaa1.github.io/portfolio/ || true)
+            if [ "$status" = "200" ] && grep -q "cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" /tmp/deployed-portfolio.html; then
+              echo "GitHub Pages is serving the GSAP-enabled portfolio."
+              exit 0
+            fi
+            echo "Attempt $attempt: HTTP $status, waiting for Pages deployment."
+            sleep 10
+          done
+          echo "::warning::Could not confirm the latest commit on the public GitHub Pages URL."
+          exit 1
+
       - name: Upload screenshots and test report
         if: always()
         uses: actions/upload-artifact@v4

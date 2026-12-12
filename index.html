@@ -1,158 +1,131 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <script src="https://tinylytics.app/embed/-nxtcvz4Ew4HfYqkW_AU.js" defer></script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sign Up - Vibe Mode</title>
-
-    <!-- Bootstrap -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <!-- Font Awesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-    <link
-      rel="icon"
-      href="https://emojiapi.dev/api/v1/1f431/64.png"
-      type="image/png"
-    />
-
-    <style>
-      body {
-        background-image: url("compute-bg.png");
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        font-family: "Press Start 2P", cursive, sans-serif;
-        margin: 0;
-        color: #fff;
-      }
-
-      body.swal2-shown {
-        overflow: hidden !important;
-        height: 100vh !important;
-      }
-
-      html,
-      body {
-        height: 100%;
-        overflow-x: hidden;
-      }
-
-      .card {
-        background: rgba(255, 255, 255, 0.05);
-        border-radius: 20px;
-        padding: 40px;
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        max-width: 400px;
-        width: 100%;
-        animation: popIn 0.8s ease forwards;
-      }
-
-      @keyframes popIn {
-        0% {
-          transform: translateY(80px) scale(0.8);
-          opacity: 0;
-        }
-        100% {
-          transform: translateY(0) scale(1);
-          opacity: 1;
-        }
-      }
-
-      .form-icon {
-        position: absolute;
-        left: 15px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: #999;
-        z-index: 2;
-      }
-
-      .toggle-password {
-        position: absolute;
-        right: 15px;
-        top: 50%;
-        transform: translateY(-50%);
-        cursor: pointer;
-        color: #aaa;
-        z-index: 2;
-      }
-
-      .input-group .form-control {
-        padding-left: 40px;
-      }
-
-      .btn-primary {
-        background-color: #00ff00;
-        color: black;
-        border-radius: 50px;
-        font-weight: bold;
-        transition: all 0.3s ease;
-      }
-
-      .btn-primary:hover {
-        background-color: #32cd32;
-        transform: scale(1.05);
-      }
-    </style>
-  </head>
-  <body class="d-flex justify-content-center align-items-center vh-100">
-    <div class="card">
-      <h2 class="text-center mb-4">Sign Up — Let's Vibe 🎉</h2>
-      <form onsubmit="return signUp(event)">
-        <div class="mb-3 input-group position-relative">
-          <i class="fas fa-envelope form-icon"></i>
-          <input
-            type="text"
-            id="email"
-            class="form-control"
-            placeholder="Email or Phone"
-            required
-          />
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <script src="https://tinylytics.app/embed/-nxtcvz4Ew4HfYqkW_AU.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="author" content="Rayyan">
+  <meta name="description" content="Rayyan (Xyz) is a student and front-end developer building thoughtful, interactive experiences for the web.">
+  <meta property="og:title" content="Rayyan / Xyz — Developer Portfolio">
+  <meta property="og:description" content="A terminal-inspired portfolio, built with curiosity, code, and a rubber duck named Ducksworth.">
+  <title>Rayyan / Xyz — Developer Portfolio</title>
+  <link rel="icon" href="https://emojiapi.dev/api/v1/1f431/64.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="breadcrumb" href="#overview" aria-label="Rayyan portfolio home"><span class="prompt-mark">~</span>/portfolio/<span class="muted">main</span></a>
+      <div class="top-actions">
+        <button class="chrome-button theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">[theme: dark]</button>
+        <button class="chrome-button palette-trigger" id="palette-trigger" type="button" aria-haspopup="dialog" aria-controls="command-palette"><span class="command-key">⌘K</span><span class="shortcut-alt"> / Ctrl+K</span></button>
+      </div>
+    </header>
+    <main id="main-content">
+      <section class="section" id="overview" aria-labelledby="overview-title">
+        <div class="section-label"><span>[01]</span> OVERVIEW</div>
+        <div class="hero-panel panel">
+          <div class="hero-topline"><span class="eyebrow">PERSONAL PROFILE / 2026</span><span class="system-state"><i class="status-dot"></i> SYSTEM ONLINE</span></div>
+          <div class="hero-content">
+            <div class="ascii-avatar" aria-label="ASCII portrait decoration">
+<pre aria-hidden="true">      .--------.
+     /  .--.    \
+    |  (    )    |
+    |   '--'     |
+     \   ____   /
+      '--------'
+       /|    |\
+      /_|____|_\</pre>
+              <span class="avatar-caption">FIG. 01 / HUMAN.EXE</span>
+            </div>
+            <div class="hero-copy">
+              <p class="eyebrow">HELLO, WORLD. I'M</p>
+              <h1 id="overview-title">Rayyan <span class="handle">/ Xyz</span></h1>
+              <p class="role-line" id="hero-role">Student · Front-end Developer</p>
+              <p class="availability"><i class="status-dot"></i><span id="availability-text">available for work</span></p>
+              <p class="location-line"><span class="muted">LOCATION</span><span id="hero-location">Pakistan · Remote</span></p>
+            </div>
+          </div>
+          <div class="hero-bio" id="hero-bio"></div>
+          <div class="hero-actions" id="hero-actions"></div>
         </div>
-        <div class="mb-3 input-group position-relative">
-          <i class="fas fa-lock form-icon"></i>
-          <input
-            type="password"
-            id="password"
-            class="form-control"
-            placeholder="Password"
-            required
-          />
-          <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+      </section>
+      <section class="section" id="stack" aria-labelledby="stack-title">
+        <div class="section-label"><span>[02]</span> STACK</div>
+        <div class="section-heading">
+          <div><h2 id="stack-title">Tools of the trade<span class="accent">.</span></h2><p class="section-description">A small toolkit for building things on the web.</p></div>
+          <span class="count-label" id="skill-count">06 SKILLS</span>
         </div>
-        <button type="submit" class="btn btn-primary w-100">Sign Up</button>
-      </form>
+        <div class="skills-list" id="skills-list"></div>
+        <p class="micro-hint">SELECT A ROW TO INSPECT THE TOOLKIT <span>↵</span></p>
+      </section>
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-label"><span>[03]</span> PROJECTS</div>
+        <div class="section-heading">
+          <div><h2 id="projects-title">Selected work<span class="accent">.</span></h2><p class="section-description">A few things I've been building and exploring.</p></div>
+          <span class="count-label" id="project-count">03 ENTRIES</span>
+        </div>
+        <div class="projects-list" id="projects-list"></div>
+      </section>
+      <section class="section" id="playground" aria-labelledby="playground-title">
+        <div class="section-label"><span>[04]</span> PLAYGROUND</div>
+        <div class="section-heading">
+          <div><h2 id="playground-title">A little sandbox<span class="accent">.</span></h2><p class="section-description">There's a terminal here. Naturally.</p></div>
+          <span class="count-label">INTERACTIVE</span>
+        </div>
+        <div class="playground-grid">
+          <div class="terminal panel">
+            <div class="panel-titlebar"><span><i class="status-dot"></i> guest@portfolio</span><span class="muted">zsh · 80×24</span></div>
+            <div class="terminal-output" id="terminal-output" role="log" aria-live="polite" aria-relevant="additions"><p class="terminal-welcome">Welcome to rayyan.dev. Type <code>help</code> to see what's available.</p></div>
+            <form class="terminal-form" id="terminal-form" autocomplete="off">
+              <label for="terminal-input" class="terminal-prompt">guest@portfolio:~$</label>
+              <input id="terminal-input" name="command" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" placeholder="type a command…" autocomplete="off">
+              <button class="terminal-submit" type="submit" aria-label="Run command">↵</button>
+            </form>
+          </div>
+          <aside class="duck-panel panel">
+            <div class="panel-titlebar"><span>01 / MASCOT</span><span class="muted">DUCK.EXE</span></div>
+            <button class="duck-button" id="duck-spin" type="button" aria-label="Spin Ducksworth">
+              <img id="duck-image" src="images.jpeg" alt="Sir Whiskers and Ducksworth, the portfolio mascot" loading="lazy">
+              <span class="duck-overlay">CLICK TO SPIN ↻</span>
+            </button>
+            <div class="duck-caption"><strong>Ducksworth</strong><span>Chief morale officer</span></div>
+            <p class="duck-note">Rubber. Fearless. Questionably qualified.</p>
+          </aside>
+        </div>
+        <div class="prank-banner" id="prank-banner" role="status" hidden>ACCESS GRANTED. Just kidding. There is no login. Enjoy the confetti. ✨</div>
+      </section>
+      <section class="section" id="connect" aria-labelledby="connect-title">
+        <div class="section-label"><span>[05]</span> CONNECT</div>
+        <div class="connect-panel">
+          <div><h2 id="connect-title">Have a good one in mind<span class="accent">?</span></h2><p class="section-description">Let's talk about ideas, code, collaborations, or excellent cat pictures.</p></div>
+          <div class="connect-links" id="connect-links"></div>
+        </div>
+      </section>
+    </main>
+    <div class="statusbar" aria-label="Terminal status bar">
+      <span class="mode-badge">NORMAL</span><span class="clock-readout" id="local-clock">PKT --:--:-- / UTC --:--</span>
+      <span class="vim-hints">j/k: scroll · ⌘K: commands · t: theme</span><a href="#overview" class="back-top">gg <span>BACK TO TOP ↑</span></a>
     </div>
-
-    <!-- Optional Confetti -->
-    <canvas
-      id="confettiCanvas"
-      style="
-        position: fixed;
-        top: 0;
-        left: 0;
-        pointer-events: none;
-        width: 100%;
-        height: 100%;
-      "
-    ></canvas>
-
-    <script src="script.js">
-      
-    </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-  </body>
+    <footer class="footer">
+      <div class="footer-meta"><span>STACK <b>VANILLA HTML / CSS / JS</b></span><span>LICENSE <b>MIT</b></span><span>CRAFTED BY <b>RAYYAN & DUCKSWORTH</b></span></div>
+      <div class="footer-bottom"><span>© <span id="year"></span> RAYYAN. ALL SYSTEMS NOMINAL.</span><span>BUILT WITH CURIOSITY <span class="accent">●</span></span></div>
+    </footer>
+  </div>
+  <div class="palette-backdrop" id="palette-backdrop" hidden>
+    <section class="command-palette panel" id="command-palette" role="dialog" aria-modal="true" aria-labelledby="palette-title" aria-describedby="palette-help" tabindex="-1">
+      <div class="palette-header"><label for="palette-search" id="palette-title">COMMAND PALETTE</label><kbd>ESC</kbd></div>
+      <input id="palette-search" class="palette-search" type="search" placeholder="Type a command or search…" autocomplete="off" spellcheck="false">
+      <div class="palette-results" id="palette-results" role="listbox" aria-label="Available commands"></div>
+      <div class="palette-help" id="palette-help"><span>↑↓ NAVIGATE</span><span>↵ SELECT</span><span>ESC CLOSE</span></div>
+    </section>
+  </div>
+</body>
 </html>

@@ -1,220 +1,198 @@
-function togglePassword() {
-  const input = document.getElementById("password");
-  const icon = document.querySelector(".toggle-password");
-  if (input.type === "password") {
-    input.type = "text";
-    icon.classList.replace("fa-eye", "fa-eye-slash");
-  } else {
-    input.type = "password";
-    icon.classList.replace("fa-eye-slash", "fa-eye");
+const PORTFOLIO_DATA = {
+  profile: {
+    name: "Rayyan Anwar",
+    title: "Front-End Developer & UI Engineer",
+    location: "Pakistan",
+    availability: "Available for opportunities",
+    bio: "I build responsive, detail-focused web interfaces with an emphasis on clean structure, thoughtful interaction, and accessible user experiences. I enjoy turning ideas into polished products using modern browser technologies and practical design systems.",
+    email: "rayyananwar000@email.com",
+    links: { github: "https://github.com/RAYYAN-HTML", linkedin: "", twitter: "", resume: "" }
+  },
+  experience: [{
+    role: "Student & Independent Developer",
+    organization: "Independent learning and personal projects",
+    period: "Ongoing",
+    location: "Pakistan",
+    highlights: [
+      "Developing front-end projects with semantic HTML, responsive CSS, and modern JavaScript.",
+      "Exploring interface design, prototyping, and practical full-stack fundamentals through hands-on work."
+    ],
+    tags: ["HTML", "CSS", "JavaScript", "Figma"]
+  }],
+  projects: [
+    {
+      name: "Portfolio Website", period: "Personal project",
+      summary: "A focused portfolio presenting development work through a compact terminal-inspired interface.",
+      problem: "The earlier portfolio mixed professional content with a simulated account flow, novelty interactions, and competing page designs.",
+      solution: "Rebuilt the experience around a single entry point, clear information hierarchy, reusable data-driven sections, and lightweight browser-native interactions.",
+      impact: "A simpler portfolio structure that makes skills, projects, and contact details easier to find.",
+      tags: ["HTML", "CSS", "Vanilla JavaScript"],
+      liveUrl: "https://oohhhyyaa1.github.io/portfolio/", repoUrl: "https://github.com/oohhhyyaa1/portfolio"
+    },
+    {
+      name: "Emotion Detection Interface", period: "Personal exploration",
+      summary: "An experimental web interface exploring emotion detection with a distinctive visual direction.",
+      problem: "An interactive concept needs to communicate system state without distracting from its core experience.",
+      solution: "Explored a responsive web layout with a high-contrast, technology-inspired visual language and focused interaction states.",
+      impact: "A practical exercise in visual hierarchy, interface feedback, and front-end presentation.",
+      tags: ["HTML", "CSS", "JavaScript"], liveUrl: "", repoUrl: ""
+    },
+    {
+      name: "Interactive Portfolio Concepts", period: "Personal exploration",
+      summary: "Visual experiments exploring themed portfolio layouts and browser interactions.",
+      problem: "A portfolio can communicate personality while keeping navigation and content easy to understand.",
+      solution: "Experimented with themed layouts, responsive components, and small JavaScript interactions before consolidating the experience into a focused presentation.",
+      impact: "Built experience iterating on visual systems and balancing expressive design with usability.",
+      tags: ["HTML", "CSS", "JavaScript", "UI Design"], liveUrl: "", repoUrl: ""
+    }
+  ],
+  stack: [
+    { category: "Frontend", skills: [
+      { name: "HTML", note: "I use semantic HTML to give pages a clear structure and accessible foundations." },
+      { name: "CSS", note: "I build responsive layouts with Flexbox, Grid, custom properties, and considered interaction states." },
+      { name: "JavaScript", note: "I use modern JavaScript to create interactive interfaces, manage state, and work with browser APIs." }
+    ]},
+    { category: "Design & CMS", skills: [
+      { name: "Figma", note: "I use Figma to explore layouts, organize interface ideas, and prototype user flows." },
+      { name: "WordPress", note: "I work with WordPress to build and customize content-managed websites." }
+    ]},
+    { category: "Backend", skills: [
+      { name: "PHP", note: "I use PHP for server-side fundamentals, form handling, and dynamic web functionality." }
+    ]}
+  ]
+};
+const $ = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const validUrl = value => { try { const u=new URL(value); return ["https:","http:"].includes(u.protocol) ? u.href : ""; } catch { return ""; } };
+const tags = values => (values||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join("");
+
+function renderProfile() {
+  const p=PORTFOLIO_DATA.profile;
+  $("#overview-title").innerHTML=`${esc(p.name)}<span class="period">.</span>`;
+  $("#profile-role").textContent=p.title; $("#availability-text").textContent=p.availability;
+  $("#profile-location").textContent=p.location; $("#profile-bio").textContent=p.bio;
+  $("#connect-email").href=`mailto:${p.email}`; $("#connect-email").innerHTML=`${esc(p.email)} <span>↗</span>`;
+  const actions=[
+    `<button class="action-button primary" type="button" data-copy-email>Copy email ↗</button>`,
+    p.links.resume && validUrl(p.links.resume) ? `<a class="action-link" href="${esc(validUrl(p.links.resume))}" target="_blank" rel="noopener noreferrer">Resume ↗</a>`:"",
+    p.links.github && validUrl(p.links.github) ? `<a class="action-link" href="${esc(validUrl(p.links.github))}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`:"",
+    p.links.linkedin && validUrl(p.links.linkedin) ? `<a class="action-link" href="${esc(validUrl(p.links.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>`:""
+  ].filter(Boolean);
+  $("#profile-actions").innerHTML=actions.join("");
+  $("#social-links").innerHTML=[["GitHub",p.links.github],["LinkedIn",p.links.linkedin],["X / Twitter",p.links.twitter],["Resume",p.links.resume]]
+    .filter(([,url])=>validUrl(url)).map(([label,url])=>`<a href="${esc(validUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join("");
+}
+function renderExperience() {
+  $("#experience-list").innerHTML=PORTFOLIO_DATA.experience.map(item=>`<article class="timeline-item">
+    <div class="timeline-period">${esc(item.period)}<br>${esc(item.location)}</div><div>
+    <h3 class="item-title">${esc(item.role)}</h3><p class="item-subtitle">${esc(item.organization)}</p>
+    <ul class="detail-list">${item.highlights.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="tag-list">${tags(item.tags)}</div></div></article>`).join("");
+}
+function renderProjects() {
+  const projects=PORTFOLIO_DATA.projects; $("#project-count").textContent=`${String(projects.length).padStart(2,"0")} PROJECTS`;
+  $("#projects-list").innerHTML=projects.map((p,i)=>{
+    const id=`project-detail-${i}`;
+    const links=[p.liveUrl&&validUrl(p.liveUrl)?`<a href="${esc(validUrl(p.liveUrl))}" target="_blank" rel="noopener noreferrer">Live ↗</a>`:"",
+      p.repoUrl&&validUrl(p.repoUrl)?`<a href="${esc(validUrl(p.repoUrl))}" target="_blank" rel="noopener noreferrer">Source ↗</a>`:""].filter(Boolean).join("");
+    return `<article class="project"><button class="project-trigger" type="button" aria-expanded="false" aria-controls="${id}">
+      <span><span class="project-name">${esc(p.name)}</span><span class="project-summary">${esc(p.summary)}</span></span>
+      <span class="project-side"><span>${esc(p.period)}</span><span class="disclosure" aria-hidden="true">▸</span></span></button>
+      <div class="project-drawer" id="${id}" hidden><div class="tag-list">${tags(p.tags)}</div>
+      <div class="case-grid"><div><h3>01 / Problem</h3><p>${esc(p.problem)}</p></div>
+      <div><h3>02 / Approach</h3><p>${esc(p.solution)}</p></div><div><h3>03 / Outcome</h3><p>${esc(p.impact)}</p></div></div>
+      ${links?`<div class="project-links">${links}</div>`:""}</div></article>`;
+  }).join("");
+}
+function renderStack() {
+  $("#stack-list").innerHTML=PORTFOLIO_DATA.stack.map((group,g)=>`<section class="stack-group"><h3 class="stack-category">${esc(group.category)}</h3>
+    <div class="skill-items">${group.skills.map((skill,i)=>{const id=`skill-note-${g}-${i}`;return `<div class="skill">
+      <button class="skill-trigger" type="button" aria-expanded="false" aria-controls="${id}"><span class="skill-name">${esc(skill.name)}</span><span class="disclosure" aria-hidden="true">▸</span></button>
+      <p class="skill-note" id="${id}" hidden>${esc(skill.note)}</p></div>`;}).join("")}</div></section>`).join("");
+}
+function setTheme(theme) {
+  const value=theme==="light"?"light":"dark"; document.documentElement.dataset.theme=value;
+  try{localStorage.setItem("portfolio_theme",value);}catch{}
+  $("#theme-toggle").textContent=value==="dark"?"Light mode":"Dark mode";
+  $("#theme-toggle").setAttribute("aria-label",`Switch to ${value==="dark"?"light":"dark"} theme`);
+  $('meta[name="theme-color"]').content=value==="dark"?"#0a0a0a":"#fafafa";
+}
+function toggleTheme(){setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");}
+function tickClock(){
+  const t=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());
+  $("#hero-clock").textContent=`PKT ${t}`;
+}
+function copyEmail(){
+  const email=PORTFOLIO_DATA.profile.email, button=$("[data-copy-email]");
+  if(navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(email).then(()=>{button.textContent="✓ Copied";$("#live-region").textContent="Email address copied.";
+      setTimeout(()=>button.textContent="Copy email ↗",1800);}).catch(()=>location.href=`mailto:${email}`);
+  }else location.href=`mailto:${email}`;
+}
+const backdrop=$("#palette-backdrop"), palette=$("#command-palette"), search=$("#palette-search"), results=$("#palette-results");
+let priorFocus=null, matches=[], selected=0;
+const actions=[
+  ["Go to overview","Section","home intro profile",()=>jump("overview")],
+  ["Go to experience","Section","work education timeline",()=>jump("experience")],
+  ["Go to projects","Section","work portfolio case studies",()=>jump("projects")],
+  ["Go to stack","Section","skills technologies tools",()=>jump("stack")],
+  ["Go to connect","Section","contact email social",()=>jump("connect")],
+  ["Copy email address","Action","clipboard contact",copyEmail],
+  ["Open GitHub","External","source code",()=>external(PORTFOLIO_DATA.profile.links.github)],
+  ...(validUrl(PORTFOLIO_DATA.profile.links.linkedin)?[["Open LinkedIn","External","social",()=>external(PORTFOLIO_DATA.profile.links.linkedin)]]:[]),
+  ...(validUrl(PORTFOLIO_DATA.profile.links.resume)?[["Open resume","External","cv pdf",()=>external(PORTFOLIO_DATA.profile.links.resume)]]:[]),
+  ["Toggle color theme","Appearance","dark light",toggleTheme]
+];
+function fuzzy(q,text){
+  q=q.toLowerCase().replace(/\s/g,"");let at=0;
+  for(const ch of q){at=text.toLowerCase().replace(/\s/g,"").indexOf(ch,at);if(at<0)return false;at++;}
+  return true;
+}
+function drawPalette(){
+  matches=actions.filter(a=>fuzzy(search.value.trim(),a.slice(0,3).join(" ")));
+  selected=Math.min(selected,Math.max(0,matches.length-1));
+  results.innerHTML=matches.length?matches.map((a,i)=>`<button class="palette-option" type="button" role="option" aria-selected="${i===selected}" data-index="${i}"><span>${esc(a[0])}</span><small>${esc(a[1])}</small></button>`).join(""):'<p class="palette-empty">No matching commands.</p>';
+}
+function openPalette(){if(!backdrop.hidden)return;priorFocus=document.activeElement;backdrop.hidden=false;search.value="";selected=0;drawPalette();search.focus();}
+function closePalette(){if(backdrop.hidden)return;backdrop.hidden=true;priorFocus?.focus?.();}
+function jump(id){closePalette();document.getElementById(id).scrollIntoView({behavior:reduced()?"auto":"smooth"});}
+function external(url){if(validUrl(url))window.open(validUrl(url),"_blank","noopener,noreferrer");}
+function reduced(){return matchMedia("(prefers-reduced-motion: reduce)").matches;}
+function runAction(){if(matches[selected])matches[selected][3]();}
+function paletteKeydown(e){
+  if(backdrop.hidden)return;
+  if(e.key==="Escape"){e.preventDefault();closePalette();}
+  else if(e.key==="ArrowDown"){e.preventDefault();selected=(selected+1)%Math.max(matches.length,1);drawPalette();$(".palette-option[aria-selected=true]",results)?.scrollIntoView({block:"nearest"});}
+  else if(e.key==="ArrowUp"){e.preventDefault();selected=(selected-1+matches.length)%Math.max(matches.length,1);drawPalette();$(".palette-option[aria-selected=true]",results)?.scrollIntoView({block:"nearest"});}
+  else if(e.key==="Enter"&&document.activeElement===search){e.preventDefault();runAction();}
+  else if(e.key==="Tab"){
+    const focusable=$$("input,button:not([disabled])",palette),first=focusable[0],last=focusable.at(-1);
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
   }
 }
-
-function signUp(event) {
-  event.preventDefault();
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value.trim();
-
-  if (!email || !password) {
-    Swal.fire({
-      title: "Hold up ✋",
-      text: "You really thought you could vibe without filling the fields?",
-      icon: "warning",
-      confirmButtonText: "My bad 😅",
-      background: "#fffaf0",
-      confirmButtonColor: "#ff69b4",
-    });
-    return;
-  }
-
-  localStorage.setItem("dummyUserEmail", email);
-  localStorage.setItem("dummyUserPassword", password);
-
-  // Show funny success alert
-  Swal.fire({
-    title: "Account created 😎",
-    text: "You're officially vibin'. No going back now!",
-    icon: "success",
-    confirmButtonText: "Let's goo 🚀",
-    background: "#f0fff4",
-    confirmButtonColor: "#00ff7f",
-    backdrop: false,
-  });
-
-  startConfetti();
-
-  setTimeout(() => {
-    window.location.href = "login.html";
-  }, 3000); // little extra delay to ......
-}
-
-function startConfetti() {
-  const canvas = document.getElementById("confettiCanvas");
-  const ctx = canvas.getContext("2d");
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  const confetti = [];
-  for (let i = 0; i < 150; i++) {
-    confetti.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 6 + 4,
-      d: Math.random() * 10 + 10,
-      color: `hsl(${Math.random() * 360}, 100%, 50%)`,
-      tilt: Math.random() * 10 - 5,
-    });
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    confetti.forEach((c) => {
-      ctx.beginPath();
-      ctx.fillStyle = c.color;
-      ctx.ellipse(c.x, c.y, c.r, c.r / 2, c.tilt, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    update();
-    requestAnimationFrame(draw);
-  }
-
-  function update() {
-    confetti.forEach((c) => {
-      c.y += c.d * 0.1;
-      c.tilt += 0.05;
-      if (c.y > canvas.height) {
-        c.y = -10;
-        c.x = Math.random() * canvas.width;
-      }
-    });
-  }
-
-  draw();
-}
-// login page
-function togglePassword() {
-  const input = document.getElementById("loginPassword");
-  const icon = document.querySelector(".toggle-password");
-  if (input.type === "password") {
-    input.type = "text";
-    icon.classList.replace("fa-eye", "fa-eye-slash");
-  } else {
-    input.type = "password";
-    icon.classList.replace("fa-eye-slash", "fa-eye");
-  }
-}
-//login
-function logIn(event) {
-  event.preventDefault();
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value.trim();
-
-  const storedEmail = localStorage.getItem("dummyUserEmail");
-  const storedPassword = localStorage.getItem("dummyUserPassword");
-
-  if (email === storedEmail && password === storedPassword) {
-    document.getElementById("prankBanner").style.display = "block";
-    setTimeout(() => {
-      window.location.href = "home.html";
-    }, 2000);
-  } else {
-    const failMessages = [
-      "💀 Wrong again? This ain’t a guessing game, bestie.",
-      "📵 Access denied. Not today, hacker man.",
-      "😭 That ain’t it chief. Try harder.",
-      "🧠 Brain offline? Check those creds again.",
-      "💅 Password flopped. Give it another go.",
-      "🤡 You sure you typed that right, bozo?",
-    ];
-    const msg = failMessages[Math.floor(Math.random() * failMessages.length)];
-
-    Swal.fire({
-      title: "Login Failed 😬",
-      text: msg,
-      icon: "error",
-      confirmButtonText: "Oops, my bad 😅",
-      background: "#fff0f5",
-      confirmButtonColor: "#FF69B4",
-    });
-  }
-}
-
-function showConfetti() {
-  const confetti = document.querySelector(".confetti");
-  confetti.style.display = "block";
-  setTimeout(() => (confetti.style.display = "none"), 5000);
-}
-
-function showPrankMessage() {
-  const prankBanner = document.getElementById("prankBanner");
-  prankBanner.style.display = "block";
-  setTimeout(() => (prankBanner.style.display = "none"), 3000); // Hide after 3 seconds
-}
-
-// home page
-// Dark mode toggle
-const toggleBtn = document.getElementById("toggleMode");
-if (toggleBtn) {
-  toggleBtn.addEventListener("click", () => {
-    document.documentElement.classList.toggle("dark-mode");
-    localStorage.setItem(
-      "dark-mode",
-      document.documentElement.classList.contains("dark-mode")
-    );
-
-    // Add glow animation
-    document.body.classList.add("dark-mode-glow");
-    setTimeout(() => {
-      document.body.classList.remove("dark-mode-glow");
-    }, 1000);
-  });
-}
-
-// Cat image click animation
-const catDuckImg = document.getElementById("catDuckImage");
-if (catDuckImg) {
-  catDuckImg.addEventListener("click", () => {
-    catDuckImg.style.transform = "rotate(360deg)";
-    setTimeout(() => {
-      catDuckImg.style.transform = "none";
-    }, 1000);
-  });
-}
-
-// Back to top button
-const topBtn = document.getElementById("backToTop");
-if (topBtn) {
-  window.addEventListener("scroll", () => {
-    topBtn.style.display = window.scrollY > 200 ? "block" : "none";
-  });
-
-  topBtn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
-
-// Hover sound on cards
-const hoverSound = new Audio(
-  "https://cdn.pixabay.com/download/audio/2022/03/15/audio_3c5c47cb71.mp3?filename=button-124476.mp3"
-);
-const skillCards = document.querySelectorAll(".skill-card");
-if (skillCards.length > 0) {
-  skillCards.forEach((card) => {
-    card.addEventListener("mouseenter", () => {
-      hoverSound.currentTime = 0;
-      hoverSound.play().catch((e) => {
-        // suppress autoplay errors silently
-      });
-    });
-  });
-}
-
-// just for fun ----. no use tho
-document.querySelectorAll(".contact-link").forEach((link) => {
-  link.addEventListener("click", () => {
-    console.log(`User clicked: ${link.textContent.trim()}`);
-  });
+document.addEventListener("click",e=>{
+  const trigger=e.target.closest(".project-trigger,.skill-trigger");
+  if(trigger){const panel=document.getElementById(trigger.getAttribute("aria-controls")),open=trigger.getAttribute("aria-expanded")==="true";
+    trigger.setAttribute("aria-expanded",String(!open));panel.hidden=open;}
 });
-
+$("#profile-actions").addEventListener("click",e=>{if(e.target.closest("[data-copy-email]"))copyEmail();});
+$("#theme-toggle").addEventListener("click",toggleTheme);
+$("#palette-trigger").addEventListener("click",openPalette);
+backdrop.addEventListener("click",e=>{if(e.target===backdrop)closePalette();});
+search.addEventListener("input",()=>{selected=0;drawPalette();});
+results.addEventListener("click",e=>{const option=e.target.closest("[data-index]");if(option){selected=Number(option.dataset.index);runAction();}});
+document.addEventListener("keydown",e=>{
+  paletteKeydown(e);
+  if(!backdrop.hidden)return;
+  const target=e.target,typing=target instanceof HTMLElement&&(target.isContentEditable||["INPUT","TEXTAREA","SELECT"].includes(target.tagName));
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette();return;}
+  if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==="/"){e.preventDefault();openPalette();}
+  else if(e.key.toLowerCase()==="t")toggleTheme();
+  else if(e.key.toLowerCase()==="j")scrollBy({top:120,behavior:reduced()?"auto":"smooth"});
+  else if(e.key.toLowerCase()==="k")scrollBy({top:-120,behavior:reduced()?"auto":"smooth"});
+});
+try{setTheme(localStorage.getItem("portfolio_theme")==="light"?"light":"dark");}catch{setTheme("dark");}
+renderProfile();renderExperience();renderProjects();renderStack();
+$("#year").textContent=new Date().getFullYear();tickClock();setInterval(tickClock,1000);

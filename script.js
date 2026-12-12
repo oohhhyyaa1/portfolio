@@ -151,6 +151,12 @@ function setupProjectMotion(){
     bindHover(card,{y:-4,borderColor:accent},{y:0,borderColor:base},cleanups,0.25);
   }));
 }
+function setupApproachMotion(){
+  const section=$("#approach"),cards=[...$("#approach-list").querySelectorAll(".approach-card")];
+  createMotionScope("approach-cards",section,()=>cards.forEach((card,i)=>{
+    gsap.fromTo(card,{y:22,opacity:0},{y:0,opacity:1,duration:0.65,delay:i*0.12,ease:"power3.out",scrollTrigger:{trigger:card,start:"top 88%",once:true}});
+  }));
+}
 function setupExperienceMotion(){
   const section=$("#experience"),entries=[...$("#experience-list").querySelectorAll(".timeline-item")];
   createMotionScope("experience-items",section,()=>entries.forEach((entry,i)=>gsap.fromTo(entry,{x:-20,opacity:0},{x:0,opacity:1,duration:0.6,delay:i*0.12,ease:"power3.out",scrollTrigger:{trigger:entry,start:"top 88%",once:true}})));
@@ -373,5 +379,5 @@ document.addEventListener("keydown",e=>{
 try{setTheme(localStorage.getItem("portfolio_theme")==="light"?"light":"dark");}catch{setTheme("dark");}
 renderHeroHeadline();renderProfile();setupHeroMotion();
 renderExperience();renderProjects();renderStack();
-setupSectionMotion("projects");setupSectionMotion("experience");setupSectionMotion("stack");setupSectionMotion("connect");setupConnectMotion();setupMicroHoverMotion();
+setupSectionMotion("projects");setupApproachMotion();setupSectionMotion("approach");setupSectionMotion("experience");setupSectionMotion("stack");setupSectionMotion("connect");setupConnectMotion();setupMicroHoverMotion();
 $("#year").textContent=new Date().getFullYear();tickClock();setInterval(tickClock,1000);

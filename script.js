@@ -90,17 +90,18 @@ function renderExperience() {
     <ul class="detail-list">${item.highlights.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="tag-list">${tags(item.tags)}</div></div></article>`).join("");
 }
 function renderProjects() {
-  const projects=PORTFOLIO_DATA.projects; $("#project-count").textContent=`${String(projects.length).padStart(2,"0")} PROJECTS`;
+  const projects=PORTFOLIO_DATA.projects; $("#project-count").textContent=`${String(projects.length).padStart(2,"0")} SELECTED`;
   $("#projects-list").innerHTML=projects.map((p,i)=>{
     const id=`project-detail-${i}`;
-    const links=[p.liveUrl&&validUrl(p.liveUrl)?`<a href="${esc(validUrl(p.liveUrl))}" target="_blank" rel="noopener noreferrer">Live ↗</a>`:"",
-      p.repoUrl&&validUrl(p.repoUrl)?`<a href="${esc(validUrl(p.repoUrl))}" target="_blank" rel="noopener noreferrer">Source ↗</a>`:""].filter(Boolean).join("");
+    const links=[p.liveUrl&&validUrl(p.liveUrl)?`<a href="${esc(validUrl(p.liveUrl))}" target="_blank" rel="noopener noreferrer">View live ↗</a>`:"",
+      p.repoUrl&&validUrl(p.repoUrl)?`<a href="${esc(validUrl(p.repoUrl))}" target="_blank" rel="noopener noreferrer">Source code ↗</a>`:""].filter(Boolean).join("");
     return `<article class="project"><button class="project-trigger" type="button" aria-expanded="false" aria-controls="${id}">
-      <span><span class="project-name">${esc(p.name)}</span><span class="project-summary">${esc(p.summary)}</span></span>
-      <span class="project-side"><span>${esc(p.period)}</span><span class="disclosure" aria-hidden="true">▸</span></span></button>
+      <span class="project-info"><span class="project-number">0${i+1} / PROJECT</span><span class="project-name">${esc(p.name)}</span><span class="project-summary">${esc(p.summary)}</span></span>
+      <span class="project-preview preview-art-${i%3}" aria-hidden="true"><span class="preview-top"><i></i><i></i><i></i></span><span class="preview-body"><span class="preview-main"><i class="preview-line bright"></i><i class="preview-line"></i><i class="preview-line short"></i></span><span class="preview-side"><i class="preview-tile"></i><i class="preview-tile"></i></span></span></span>
+      <span class="project-side"><span>${esc(p.period)}</span><span class="disclosure" aria-hidden="true">↗</span></span></button>
       <div class="project-drawer" id="${id}" hidden><div class="tag-list">${tags(p.tags)}</div>
-      <div class="case-grid"><div><h3>01 / Problem</h3><p>${esc(p.problem)}</p></div>
-      <div><h3>02 / Approach</h3><p>${esc(p.solution)}</p></div><div><h3>03 / Outcome</h3><p>${esc(p.impact)}</p></div></div>
+      <div class="case-grid"><div><h3>01 / The challenge</h3><p>${esc(p.problem)}</p></div>
+      <div><h3>02 / The approach</h3><p>${esc(p.solution)}</p></div><div><h3>03 / The result</h3><p>${esc(p.impact)}</p></div></div>
       ${links?`<div class="project-links">${links}</div>`:""}</div></article>`;
   }).join("");
 }
@@ -120,7 +121,7 @@ function setTheme(theme) {
 function toggleTheme(){setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");}
 function tickClock(){
   const t=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());
-  $("#hero-clock").textContent=`PKT ${t}`;$("#status-clock").textContent=`PKT · UTC+5 ${t}`;
+  $("#hero-clock").textContent=t;$("#status-clock").textContent=`PKT · UTC+5 ${t}`;
 }
 function copyEmail(){
   const email=PORTFOLIO_DATA.profile.email, button=$("[data-copy-email]");

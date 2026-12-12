@@ -2,6 +2,19 @@ const { test, expect } = require("@playwright/test");
 
 const BASE = "http://127.0.0.1:4173";
 
+async function revealPageForScreenshot(page) {
+  await page.evaluate(async () => {
+    document.documentElement.style.scrollBehavior = "auto";
+    const targets = [...document.querySelectorAll(".project, .timeline-item, .stack-group, #connect")];
+    for (const target of targets) {
+      target.scrollIntoView({ block: "center", behavior: "instant" });
+      await new Promise(resolve => setTimeout(resolve, 80));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(1000);
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto(BASE, { waitUntil: "networkidle" });
   await expect(page.locator("#overview-title")).toBeVisible();
@@ -16,6 +29,7 @@ test("loads GSAP in order and renders the portfolio without page errors", async 
   await expect(page.locator(".timeline-item")).toHaveCount(1);
   await expect(page.locator(".stack-group")).toHaveCount(5);
   expect(errors).toEqual([]);
+  await revealPageForScreenshot(page);
   await page.screenshot({ path: "test-results/desktop-home.png", fullPage: true });
 });
 
@@ -80,6 +94,7 @@ for (const width of [390, 768, 1440]) {
       content: document.documentElement.scrollWidth
     }));
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+    await revealPageForScreenshot(page);
     await page.screenshot({ path: `test-results/portfolio-${width}.png`, fullPage: true });
   });
 }

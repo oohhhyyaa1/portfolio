@@ -7,7 +7,6 @@ A polished, terminal-influenced developer portfolio with editorial typography, a
 - `index.html`: page structure, metadata, and Tinylytics embed.
 - `styles.css`: design tokens, layout, themes, responsive styles, and reduced-motion support.
 - `script.js`: `PORTFOLIO_DATA`, rendering, theme persistence, live clock, expandable details, and command palette.
-- `home.html`, `login.html`: compatibility redirects to `index.html`.
 
 ## Run locally
 

@@ -82,6 +82,60 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const validUrl = value => { try { const u=new URL(value); return ["https:","http:"].includes(u.protocol) ? u.href : ""; } catch { return ""; } };
 const tags = values => (values||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join("");
 
+let revealObserver = null;
+const sectionVisibility = new Map();
+let paletteCloseTimer = null;
+
+function reduced(){return matchMedia("(prefers-reduced-motion: reduce)").matches;}
+
+function observeReveal(node, delay=0){
+  if(!revealObserver || reduced() || !node)return;
+  node.classList.add("reveal");
+  node.style.transitionDelay = `${Math.min(delay,400)}ms`;
+  revealObserver.observe(node);
+}
+
+function setupScrollObserver(){
+  if(reduced() || !("IntersectionObserver" in window))return;
+  document.documentElement.classList.add("motion-enabled");
+  revealObserver = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.target.hasAttribute("data-nav-section")){
+        if(entry.isIntersecting)sectionVisibility.set(entry.target.id,entry.intersectionRatio);
+        else sectionVisibility.delete(entry.target.id);
+      }
+      if(entry.isIntersecting && entry.target.classList.contains("reveal")){
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+    const active=[...sectionVisibility.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0];
+    $$(".main-nav a").forEach(link=>{
+      if(link.hash===`#${active}`)link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    });
+  },{threshold:[0,0.15]});
+
+  $$(".content-section,.connect-section").forEach(section=>{
+    section.dataset.navSection="true";
+    revealObserver.observe(section);
+    const heading=$(".section-heading",section)||$(".section-kicker",section);
+    const content=$(".project-list,.timeline,.stack-groups,.connect-layout",section);
+    if(heading)observeReveal(heading);
+    if(content)observeReveal(content,80);
+  });
+}
+
+function renderHeroHeadline(){
+  const heading=$("#overview-title");
+  heading.setAttribute("aria-label","Building for the web.");
+  heading.innerHTML=`<span class="hero-word-mask"><span class="hero-word" style="animation-delay:0ms">Building</span></span> <span class="hero-word-mask"><span class="hero-word" style="animation-delay:40ms">for</span></span><br><span class="hero-word-mask"><span class="hero-word hero-serif" style="animation-delay:80ms">the</span></span> <span class="hero-word-mask"><span class="hero-word hero-outline" style="animation-delay:120ms">web.</span></span>`;
+  $$(".hero-topline,.hero-pretitle,.role,.bio,.action-row,.hero-bottom").forEach((node,i)=>{
+    node.classList.add("hero-fade");
+    node.style.animationDelay=`${190+i*45}ms`;
+  });
+}
+
 function renderProfile() {
   const p=PORTFOLIO_DATA.profile;
   $("#profile-name").textContent=p.name.toUpperCase();
@@ -103,6 +157,7 @@ function renderExperience() {
     <div class="timeline-period">${esc(item.period)}<br>${esc(item.location)}</div><div>
     <h3 class="item-title">${esc(item.role)}</h3><p class="item-subtitle">${esc(item.organization)}</p>
     <ul class="detail-list">${item.highlights.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="tag-list">${tags(item.tags)}</div></div></article>`).join("");
+  $$(".timeline-item",$("#experience-list")).forEach((node,i)=>observeReveal(node,Math.min(i*60,400)));
 }
 function renderProjects() {
   const projects=PORTFOLIO_DATA.projects; $("#project-count").textContent=`${String(projects.length).padStart(2,"0")} SELECTED`;
@@ -114,26 +169,34 @@ function renderProjects() {
       <span class="project-info"><span class="project-number">0${i+1} / PROJECT</span><span class="project-name">${esc(p.name)}</span><span class="project-summary">${esc(p.summary)}</span></span>
       <span class="project-preview preview-art-${i%3}" aria-hidden="true"><span class="preview-top"><i></i><i></i><i></i></span><span class="preview-body"><span class="preview-main"><i class="preview-line bright"></i><i class="preview-line"></i><i class="preview-line short"></i></span><span class="preview-side"><i class="preview-tile"></i><i class="preview-tile"></i></span></span></span>
       <span class="project-side"><span>${esc(p.period)}</span><span class="disclosure" aria-hidden="true">↗</span></span></button>
-      <div class="project-drawer" id="${id}" hidden><div class="tag-list">${tags(p.tags)}</div>
+      <div class="project-drawer" id="${id}" aria-hidden="true" inert><div class="disclosure-inner"><div class="tag-list">${tags(p.tags)}</div>
       <div class="case-grid"><div><h3>01 / The challenge</h3><p>${esc(p.problem)}</p></div>
       <div><h3>02 / The approach</h3><p>${esc(p.solution)}</p></div><div><h3>03 / The result</h3><p>${esc(p.impact)}</p></div></div>
-      ${links?`<div class="project-links">${links}</div>`:""}</div></article>`;
+      ${links?`<div class="project-links">${links}</div>`:""}</div></div></article>`;
   }).join("");
+  $$(".project",$("#projects-list")).forEach((node,i)=>observeReveal(node,Math.min(i*60,400)));
 }
 function renderStack() {
   $("#stack-list").innerHTML=PORTFOLIO_DATA.stack.map((group,g)=>`<section class="stack-group"><h3 class="stack-category">${esc(group.category)}</h3>
     <div class="skill-items">${group.skills.map((skill,i)=>{const id=`skill-note-${g}-${i}`;return `<div class="skill">
       <button class="skill-trigger" type="button" aria-expanded="false" aria-controls="${id}"><span class="skill-name">${esc(skill.name)}</span><span class="disclosure" aria-hidden="true">▸</span></button>
-      <p class="skill-note" id="${id}" hidden>${esc(skill.note)}</p></div>`;}).join("")}</div></section>`).join("");
+      <div class="skill-note" id="${id}" aria-hidden="true" inert><div class="disclosure-inner"><p>${esc(skill.note)}</p></div></div></div>`;}).join("")}</div></section>`).join("");
+  $$(".stack-group",$("#stack-list")).forEach((node,i)=>observeReveal(node,Math.min(i*60,400)));
+  $$(".skill",$("#stack-list")).forEach((node,i)=>observeReveal(node,Math.min(i*60,400)));
 }
-function setTheme(theme) {
-  const value=theme==="light"?"light":"dark"; document.documentElement.dataset.theme=value;
+function setTheme(theme,animate=false) {
+  const value=theme==="light"?"light":"dark";
+  if(animate&&!reduced()){
+    document.documentElement.classList.add("theme-transition");
+    window.setTimeout(()=>document.documentElement.classList.remove("theme-transition"),220);
+  }
+  document.documentElement.dataset.theme=value;
   try{localStorage.setItem("portfolio_theme",value);}catch{}
   $("#theme-toggle").textContent=value==="dark"?"Light mode":"Dark mode";
   $("#theme-toggle").setAttribute("aria-label",`Switch to ${value==="dark"?"light":"dark"} theme`);
   $('meta[name="theme-color"]').content=value==="dark"?"#0a0a0a":"#fafafa";
 }
-function toggleTheme(){setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");}
+function toggleTheme(){setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark",true);}
 function tickClock(){
   const t=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());
   $("#hero-clock").textContent=t;$("#status-clock").textContent=`PKT · UTC+5 ${t}`;
@@ -164,16 +227,61 @@ function fuzzy(q,text){
   for(const ch of q){at=text.toLowerCase().replace(/\s/g,"").indexOf(ch,at);if(at<0)return false;at++;}
   return true;
 }
+function getDataActions(){
+  const projectActions=PORTFOLIO_DATA.projects.map((project,i)=>[
+    `Project: ${project.name}`,"Project",[project.summary,...project.tags].join(" "),
+    ()=>{
+      const trigger=$$(".project-trigger")[i];
+      if(trigger&&trigger.getAttribute("aria-expanded")!=="true")trigger.click();
+      closePalette();
+      trigger?.closest(".project")?.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"center"});
+    }
+  ]);
+  let skillIndex=0;
+  const skillActions=PORTFOLIO_DATA.stack.flatMap((group,g)=>group.skills.map((skill,i)=>{
+    const index=skillIndex++;
+    return [`Skill: ${skill.name}`,"Skill",[` ${group.category}`,skill.note].join(" "),()=>{
+      const trigger=$$(".skill-trigger")[index];
+      if(trigger&&trigger.getAttribute("aria-expanded")!=="true")trigger.click();
+      closePalette();
+      trigger?.closest(".skill")?.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"center"});
+    }];
+  }));
+  return [...projectActions,...skillActions];
+}
 function drawPalette(){
-  matches=actions.filter(a=>fuzzy(search.value.trim(),a.slice(0,3).join(" ")));
+  const query=search.value.trim();
+  const searchable=query?[...actions,...getDataActions()]:actions;
+  matches=searchable.filter(a=>fuzzy(query,a.slice(0,3).join(" ")));
   selected=Math.min(selected,Math.max(0,matches.length-1));
   results.innerHTML=matches.length?matches.map((a,i)=>`<button class="palette-option" type="button" role="option" aria-selected="${i===selected}" data-index="${i}"><span>${esc(a[0])}</span><small>${esc(a[1])}</small></button>`).join(""):'<p class="palette-empty">No matching commands.</p>';
 }
-function openPalette(){if(!backdrop.hidden)return;priorFocus=document.activeElement;backdrop.hidden=false;search.value="";selected=0;drawPalette();search.focus();}
-function closePalette(){if(backdrop.hidden)return;backdrop.hidden=true;priorFocus?.focus?.();}
+function openPalette(){
+  if(!backdrop.hidden)return;
+  clearTimeout(paletteCloseTimer);
+  priorFocus=document.activeElement;
+  backdrop.hidden=false;
+  search.value="";
+  selected=0;
+  drawPalette();
+  if(reduced())backdrop.classList.add("is-open");
+  else requestAnimationFrame(()=>backdrop.classList.add("is-open"));
+  search.focus();
+}
+function closePalette(){
+  if(backdrop.hidden)return;
+  backdrop.classList.remove("is-open");
+  const finish=()=>{
+    if(backdrop.classList.contains("is-open"))return;
+    backdrop.hidden=true;
+    priorFocus?.focus?.();
+    priorFocus=null;
+  };
+  if(reduced())finish();
+  else paletteCloseTimer=window.setTimeout(finish,190);
+}
 function jump(id){closePalette();document.getElementById(id).scrollIntoView({behavior:reduced()?"auto":"smooth"});}
 function external(url){if(validUrl(url))window.open(validUrl(url),"_blank","noopener,noreferrer");}
-function reduced(){return matchMedia("(prefers-reduced-motion: reduce)").matches;}
 function runAction(){if(matches[selected])matches[selected][3]();}
 function paletteKeydown(e){
   if(backdrop.hidden)return;
@@ -189,8 +297,14 @@ function paletteKeydown(e){
 }
 document.addEventListener("click",e=>{
   const trigger=e.target.closest(".project-trigger,.skill-trigger");
-  if(trigger){const panel=document.getElementById(trigger.getAttribute("aria-controls")),open=trigger.getAttribute("aria-expanded")==="true";
-    trigger.setAttribute("aria-expanded",String(!open));panel.hidden=open;}
+  if(trigger){
+    const panel=document.getElementById(trigger.getAttribute("aria-controls"));
+    const opening=trigger.getAttribute("aria-expanded")!=="true";
+    trigger.setAttribute("aria-expanded",String(opening));
+    panel.classList.toggle("is-open",opening);
+    panel.setAttribute("aria-hidden",String(!opening));
+    panel.inert=!opening;
+  }
 });
 $("#profile-actions").addEventListener("click",e=>{if(e.target.closest("[data-copy-email]"))copyEmail();});
 $("#theme-toggle").addEventListener("click",toggleTheme);
@@ -210,5 +324,6 @@ document.addEventListener("keydown",e=>{
   else if(e.key.toLowerCase()==="k")scrollBy({top:-120,behavior:reduced()?"auto":"smooth"});
 });
 try{setTheme(localStorage.getItem("portfolio_theme")==="light"?"light":"dark");}catch{setTheme("dark");}
+setupScrollObserver();renderHeroHeadline();
 renderProfile();renderExperience();renderProjects();renderStack();
 $("#year").textContent=new Date().getFullYear();tickClock();setInterval(tickClock,1000);

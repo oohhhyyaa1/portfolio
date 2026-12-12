@@ -52,12 +52,3 @@ kbd{border-radius:var(--box-radius)}
   .project-drawer,.skill-note{transition:none!important}
   .main-nav a .underline{transition:none!important}
 }
-
-/* Approach section */
-.approach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.approach-card{min-height:218px;display:flex;flex-direction:column;align-items:flex-start;padding:20px;border:1px solid var(--border);border-radius:var(--box-radius);background:linear-gradient(145deg,var(--surface),var(--surface-2))}
-.approach-number{color:var(--accent);font:10px var(--mono)}
-.approach-card h3{margin:30px 0 9px;font-size:17px;font-weight:400;letter-spacing:-.035em}
-.approach-card p{max-width:34ch;margin:0;color:var(--muted);font-size:11px;line-height:1.8}
-.approach-foot{margin-top:auto;padding-top:22px;color:var(--muted);font:8px var(--mono);letter-spacing:.08em}
-@media(max-width:680px){.approach-grid{grid-template-columns:1fr}.approach-card{min-height:180px}.approach-card h3{margin-top:22px}}

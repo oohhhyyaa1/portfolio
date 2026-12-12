@@ -2,6 +2,10 @@
 
 A polished, terminal-influenced developer portfolio with editorial typography, a custom visual system, and vanilla HTML, CSS, and JavaScript. No build step or framework is required. It can be hosted directly on GitHub Pages.
 
+## Live site
+
+https://oohhhyyaa1.github.io/portfolio/
+
 ## Structure
 
 - `index.html`: page structure, metadata, and Tinylytics embed.

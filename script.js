@@ -257,7 +257,14 @@ function drawPalette(){
   results.innerHTML=matches.length?matches.map((a,i)=>`<button class="palette-option" type="button" role="option" aria-selected="${i===selected}" data-index="${i}"><span>${esc(a[0])}</span><small>${esc(a[1])}</small></button>`).join(""):'<p class="palette-empty">No matching commands.</p>';
 }
 function openPalette(){
-  if(!backdrop.hidden)return;
+  if(!backdrop.hidden){
+    if(!backdrop.classList.contains("is-open")){
+      clearTimeout(paletteCloseTimer);
+      backdrop.classList.add("is-open");
+      search.focus();
+    }
+    return;
+  }
   clearTimeout(paletteCloseTimer);
   priorFocus=document.activeElement;
   backdrop.hidden=false;

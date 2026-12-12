@@ -1,6 +1,6 @@
 # Rayyan's Portfolio
 
-A compact, terminal-inspired developer portfolio built with semantic HTML, modern CSS, and vanilla JavaScript. No build step or framework is required. It can be hosted directly on GitHub Pages.
+A polished, terminal-influenced developer portfolio with editorial typography, a custom visual system, and vanilla HTML, CSS, and JavaScript. No build step or framework is required. It can be hosted directly on GitHub Pages.
 
 ## Structure
 

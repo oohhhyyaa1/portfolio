@@ -109,7 +109,7 @@ function bindHover(node,enterVars,leaveVars,cleanups,duration=0.25){
   cleanups.push(()=>{node.removeEventListener("mouseenter",enter);node.removeEventListener("mouseleave",leave);node.removeEventListener("focusin",enter);node.removeEventListener("focusout",leave);});
 }
 function setActiveNav(id){
-  $(".main-nav a").forEach(link=>{
+  document.querySelectorAll(".main-nav a").forEach(link=>{
     const active=link.hash===`#${id}`;
     if(active)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
     const underline=$(".underline",link);
@@ -134,8 +134,8 @@ function setupSectionMotion(id){
 function setupHeroMotion(){
   const hero=$("#overview"); if(!hero)return;
   createMotionScope("overview",hero,()=>{
-    const words=$(".hero-word",hero), intro=[$(".hero-pretitle",hero),$(".role",hero),$(".bio",hero),$(".action-row",hero)].filter(Boolean);
-    const portrait=$(".portrait-card",hero), notes=$(".aside-note",hero);
+    const words=[...hero.querySelectorAll(".hero-word")], intro=[$(".hero-pretitle",hero),$(".role",hero),$(".bio",hero),$(".action-row",hero)].filter(Boolean);
+    const portrait=$(".portrait-card",hero), notes=[...hero.querySelectorAll(".aside-note")];
     const tl=gsap.timeline({defaults:{ease:"power4.out"}});
     tl.fromTo(words,{yPercent:115,opacity:0},{yPercent:0,opacity:1,duration:0.8,stagger:0.08},0);
     tl.fromTo(intro,{y:16,opacity:0},{y:0,opacity:1,duration:0.55,stagger:0.12,ease:"power3.out"},0.42);
@@ -144,7 +144,7 @@ function setupHeroMotion(){
   });
 }
 function setupProjectMotion(){
-  const section=$("#projects"),cards=$(".project",$("#projects-list"));
+  const section=$("#projects"),cards=[...$("#projects-list").querySelectorAll(".project")];
   createMotionScope("project-cards",section,cleanups=>cards.forEach(card=>{
     gsap.fromTo(card,{y:24,opacity:0},{y:0,opacity:1,duration:0.65,ease:"power3.out",scrollTrigger:{trigger:card,start:"top 88%",once:true}});
     const base=getComputedStyle(card).borderColor,accent=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
@@ -152,14 +152,14 @@ function setupProjectMotion(){
   }));
 }
 function setupExperienceMotion(){
-  const section=$("#experience"),entries=$(".timeline-item",$("#experience-list"));
+  const section=$("#experience"),entries=[...$("#experience-list").querySelectorAll(".timeline-item")];
   createMotionScope("experience-items",section,()=>entries.forEach((entry,i)=>gsap.fromTo(entry,{x:-20,opacity:0},{x:0,opacity:1,duration:0.6,delay:i*0.12,ease:"power3.out",scrollTrigger:{trigger:entry,start:"top 88%",once:true}})));
 }
 function setupStackMotion(){
-  const section=$("#stack"),groups=$(".stack-group",$("#stack-list"));
+  const section=$("#stack"),groups=[...$("#stack-list").querySelectorAll(".stack-group")];
   createMotionScope("stack-groups",section,cleanups=>{
     groups.forEach((group,i)=>gsap.fromTo(group,{scale:0.96,opacity:0},{scale:1,opacity:1,duration:0.6,delay:i*0.1,ease:"power3.out",scrollTrigger:{trigger:group,start:"top 88%",once:true}}));
-    $(".skill-trigger",section).forEach(trigger=>bindHover(trigger,{borderColor:getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()},{borderColor:getComputedStyle(trigger).borderColor},cleanups,0.2));
+    section.querySelectorAll(".skill-trigger").forEach(trigger=>bindHover(trigger,{borderColor:getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()},{borderColor:getComputedStyle(trigger).borderColor},cleanups,0.2));
   });
 }
 function setupConnectMotion(){
@@ -172,7 +172,7 @@ function setupConnectMotion(){
 }
 function setupMicroHoverMotion(){
   createMotionScope("micro-hover",document,cleanups=>{
-    $(".main-nav a").forEach(link=>{
+    document.querySelectorAll(".main-nav a").forEach(link=>{
       const line=$(".underline",link);if(!line)return;gsap.set(line,{scaleX:0,transformOrigin:"left center"});
       const enter=()=>gsap.to(line,{scaleX:1,duration:0.22,ease:"power2.out"});
       const leave=()=>{if(link.getAttribute("aria-current")!=="location")gsap.to(line,{scaleX:0,duration:0.2,ease:"power2.out"});};

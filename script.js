@@ -69,7 +69,7 @@ const tags = values => (values||[]).map(x=>`<span class="tag">${esc(x)}</span>`)
 
 function renderProfile() {
   const p=PORTFOLIO_DATA.profile;
-  $("#overview-title").innerHTML=`${esc(p.name)}<span class="period">.</span>`;
+  $("#profile-name").textContent=p.name.toUpperCase();
   $("#profile-role").textContent=p.title; $("#availability-text").textContent=p.availability;
   $("#profile-location").textContent=p.location; $("#profile-bio").textContent=p.bio;
   $("#connect-email").href=`mailto:${p.email}`; $("#connect-email").innerHTML=`${esc(p.email)} <span>↗</span>`;

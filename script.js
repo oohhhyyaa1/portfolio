@@ -120,7 +120,7 @@ function setTheme(theme) {
 function toggleTheme(){setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");}
 function tickClock(){
   const t=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());
-  $("#hero-clock").textContent=`PKT ${t}`;
+  $("#hero-clock").textContent=`PKT ${t}`;$("#status-clock").textContent=`PKT ${t}`;
 }
 function copyEmail(){
   const email=PORTFOLIO_DATA.profile.email, button=$("[data-copy-email]");

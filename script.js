@@ -84,58 +84,97 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const validUrl = value => { try { const u=new URL(value); return ["https:","http:"].includes(u.protocol) ? u.href : ""; } catch { return ""; } };
 const tags = values => (values||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join("");
 
-let revealObserver = null;
-const sectionVisibility = new Map();
-let paletteCloseTimer = null;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motionScopes = new Map();
+const paletteMotion = { timeline: null };
+function reduced(){return prefersReducedMotion;}
 
-function reduced(){return matchMedia("(prefers-reduced-motion: reduce)").matches;}
-
-function observeReveal(node, delay=0){
-  if(!revealObserver || reduced() || !node)return;
-  node.classList.add("reveal");
-  node.style.transitionDelay = `${Math.min(delay,400)}ms`;
-  revealObserver.observe(node);
+if (!prefersReducedMotion && window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+function motionReady(){return !prefersReducedMotion && Boolean(window.gsap && window.ScrollTrigger);}
+function clearMotionScope(id){
+  const scope=motionScopes.get(id); if(!scope)return;
+  scope.cleanups.forEach(fn=>fn()); scope.context.revert(); motionScopes.delete(id);
 }
-
-function setupScrollObserver(){
-  if(reduced() || !("IntersectionObserver" in window))return;
-  document.documentElement.classList.add("motion-enabled");
-  revealObserver = new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.target.hasAttribute("data-nav-section")){
-        if(entry.isIntersecting)sectionVisibility.set(entry.target.id,entry.intersectionRatio);
-        else sectionVisibility.delete(entry.target.id);
-      }
-      if(entry.isIntersecting && entry.target.classList.contains("reveal")){
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-    const active=[...sectionVisibility.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0];
-    $$(".main-nav a").forEach(link=>{
-      if(link.hash===`#${active}`)link.setAttribute("aria-current","location");
-      else link.removeAttribute("aria-current");
-    });
-  },{threshold:[0,0.15]});
-
-  $$(".content-section,.connect-section").forEach(section=>{
-    section.dataset.navSection="true";
-    revealObserver.observe(section);
-    const heading=$(".section-heading",section)||$(".section-kicker",section);
-    const content=$(".project-list,.timeline,.stack-groups,.connect-layout",section);
-    if(heading)observeReveal(heading);
-    if(content)observeReveal(content,80);
+function createMotionScope(id,root,setup){
+  clearMotionScope(id); if(!motionReady()||!root)return;
+  const cleanups=[]; const context=gsap.context(()=>setup(cleanups),root);
+  motionScopes.set(id,{context,cleanups});
+}
+function bindHover(node,enterVars,leaveVars,cleanups,duration=0.25){
+  if(!node||!motionReady())return;
+  const enter=()=>gsap.to(node,{...enterVars,duration,overwrite:"auto",ease:"power2.out"});
+  const leave=()=>gsap.to(node,{...leaveVars,duration,overwrite:"auto",ease:"power2.out"});
+  node.addEventListener("mouseenter",enter);node.addEventListener("mouseleave",leave);
+  node.addEventListener("focusin",enter);node.addEventListener("focusout",leave);
+  cleanups.push(()=>{node.removeEventListener("mouseenter",enter);node.removeEventListener("mouseleave",leave);node.removeEventListener("focusin",enter);node.removeEventListener("focusout",leave);});
+}
+function setActiveNav(id){
+  $(".main-nav a").forEach(link=>link.hash===`#${id}`?link.setAttribute("aria-current","location"):link.removeAttribute("aria-current"));
+}
+function setupSectionMotion(id){
+  const section=document.getElementById(id); if(!section)return;
+  createMotionScope(`header-${id}`,section,cleanups=>{
+    const kicker=$(".section-kicker",section), heading=$(".section-heading h2",section)||$("#connect-title",section);
+    if(kicker)gsap.fromTo(kicker,{opacity:0,y:30},{opacity:1,y:0,duration:0.65,ease:"power3.out",scrollTrigger:{trigger:kicker,start:"top 85%",once:true}});
+    if(heading)gsap.fromTo(heading,{opacity:0,y:30},{opacity:1,y:0,duration:0.7,delay:0.15,ease:"power3.out",scrollTrigger:{trigger:heading,start:"top 85%",once:true}});
+    const st=ScrollTrigger.create({trigger:section,start:"top 42%",end:"bottom 42%",onEnter:()=>setActiveNav(id),onEnterBack:()=>setActiveNav(id)});
+    cleanups.push(()=>st.kill());
   });
 }
-
+function setupHeroMotion(){
+  const hero=$("#overview"); if(!hero)return;
+  createMotionScope("overview",hero,()=>{
+    const words=$(".hero-word",hero), intro=[$(".hero-pretitle",hero),$(".role",hero),$(".bio",hero),$(".action-row",hero)].filter(Boolean);
+    const portrait=$(".portrait-card",hero), notes=$(".aside-note",hero);
+    const tl=gsap.timeline({defaults:{ease:"power4.out"}});
+    tl.fromTo(words,{yPercent:115,opacity:0},{yPercent:0,opacity:1,duration:0.8,stagger:0.08},0);
+    tl.fromTo(intro,{y:16,opacity:0},{y:0,opacity:1,duration:0.55,stagger:0.12,ease:"power3.out"},0.42);
+    tl.fromTo([portrait,...notes].filter(Boolean),{scale:0.95,opacity:0},{scale:1,opacity:1,duration:0.65,stagger:0.09,ease:"power3.out"},0.78);
+    tl.fromTo([$(".hero-topline",hero),$(".hero-bottom",hero)].filter(Boolean),{opacity:0,y:10},{opacity:1,y:0,duration:0.45,stagger:0.12},0.25);
+  });
+}
+function setupProjectMotion(){
+  const section=$("#projects"),cards=$(".project",$("#projects-list"));
+  createMotionScope("project-cards",section,cleanups=>cards.forEach(card=>{
+    gsap.fromTo(card,{y:24,opacity:0},{y:0,opacity:1,duration:0.65,ease:"power3.out",scrollTrigger:{trigger:card,start:"top 88%",once:true}});
+    const base=getComputedStyle(card).borderColor,accent=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+    bindHover(card,{y:-4,borderColor:accent},{y:0,borderColor:base},cleanups,0.25);
+  }));
+}
+function setupExperienceMotion(){
+  const section=$("#experience"),entries=$(".timeline-item",$("#experience-list"));
+  createMotionScope("experience-items",section,()=>entries.forEach((entry,i)=>gsap.fromTo(entry,{x:-20,opacity:0},{x:0,opacity:1,duration:0.6,delay:i*0.12,ease:"power3.out",scrollTrigger:{trigger:entry,start:"top 88%",once:true}})));
+}
+function setupStackMotion(){
+  const section=$("#stack"),groups=$(".stack-group",$("#stack-list"));
+  createMotionScope("stack-groups",section,cleanups=>{
+    groups.forEach((group,i)=>gsap.fromTo(group,{scale:0.96,opacity:0},{scale:1,opacity:1,duration:0.6,delay:i*0.1,ease:"power3.out",scrollTrigger:{trigger:group,start:"top 88%",once:true}}));
+    $(".skill-trigger",section).forEach(trigger=>bindHover(trigger,{borderColor:getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()},{borderColor:getComputedStyle(trigger).borderColor},cleanups,0.2));
+  });
+}
+function setupConnectMotion(){
+  const section=$("#connect");if(!section)return;
+  createMotionScope("connect-motion",section,()=>{
+    const heading=$("#connect-title",section),card=$(".connect-card",section),email=$("#connect-email",section);
+    gsap.fromTo([heading,card].filter(Boolean),{y:26,opacity:0},{y:0,opacity:1,duration:0.8,stagger:0.18,ease:"power3.out",scrollTrigger:{trigger:section,start:"top 82%",once:true}});
+    if(email)gsap.fromTo(email,{y:12,opacity:0},{y:0,opacity:1,duration:0.6,delay:0.2,ease:"power3.out",scrollTrigger:{trigger:email,start:"top 90%",once:true}});
+  });
+}
+function setupMicroHoverMotion(){
+  createMotionScope("micro-hover",document,cleanups=>{
+    $(".main-nav a").forEach(link=>{
+      const line=$(".underline",link);if(!line)return;gsap.set(line,{scaleX:0,transformOrigin:"left center"});
+      const enter=()=>gsap.to(line,{scaleX:1,duration:0.22,ease:"power2.out"});
+      const leave=()=>{if(link.getAttribute("aria-current")!=="location")gsap.to(line,{scaleX:0,duration:0.2,ease:"power2.out"});};
+      link.addEventListener("mouseenter",enter);link.addEventListener("mouseleave",leave);link.addEventListener("focus",enter);link.addEventListener("blur",leave);
+      cleanups.push(()=>{link.removeEventListener("mouseenter",enter);link.removeEventListener("mouseleave",leave);link.removeEventListener("focus",enter);link.removeEventListener("blur",leave);});
+    });
+    [$(".back-top"),$(".footer-brand")].filter(Boolean).forEach(node=>bindHover(node,{y:-3},{y:0},cleanups,0.22));
+  });
+}
 function renderHeroHeadline(){
-  const heading=$("#overview-title");
-  heading.setAttribute("aria-label","Building for the web.");
-  heading.innerHTML=`<span class="hero-word-mask"><span class="hero-word" style="animation-delay:0ms">Building</span></span> <span class="hero-word-mask"><span class="hero-word" style="animation-delay:40ms">for</span></span><br><span class="hero-word-mask"><span class="hero-word hero-serif" style="animation-delay:80ms">the</span></span> <span class="hero-word-mask"><span class="hero-word hero-outline" style="animation-delay:120ms">web.</span></span>`;
-  $$(".hero-topline,.hero-pretitle,.role,.bio,.action-row,.hero-bottom").forEach((node,i)=>{
-    node.classList.add("hero-fade");
-    node.style.animationDelay=`${190+i*45}ms`;
-  });
+  const heading=$("#overview-title");heading.setAttribute("aria-label","Building for the web.");
+  heading.innerHTML=`<span class="hero-word-mask"><span class="hero-word">Building</span></span> <span class="hero-word-mask"><span class="hero-word">for</span></span><br><span class="hero-word-mask"><span class="hero-word hero-serif">the</span></span> <span class="hero-word-mask"><span class="hero-word hero-outline">web.</span></span>`;
 }
 
 function renderProfile() {
@@ -159,7 +198,7 @@ function renderExperience() {
     <div class="timeline-period">${esc(item.period)}<br>${esc(item.location)}</div><div>
     <h3 class="item-title">${esc(item.role)}</h3><p class="item-subtitle">${esc(item.organization)}</p>
     <ul class="detail-list">${item.highlights.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="tag-list">${tags(item.tags)}</div></div></article>`).join("");
-  $$(".timeline-item",$("#experience-list")).forEach((node,i)=>observeReveal(node,Math.min(i*60,400)));
+  setupExperienceMotion();
 }
 function renderProjects() {
   const projects=PORTFOLIO_DATA.projects; $("#project-count").textContent=`${String(projects.length).padStart(2,"0")} SELECTED`;
@@ -176,23 +215,23 @@ function renderProjects() {
       <div><h3>02 / The approach</h3><p>${esc(p.solution)}</p></div><div><h3>03 / The result</h3><p>${esc(p.impact)}</p></div></div>
       ${links?`<div class="project-links">${links}</div>`:""}</div></div></article>`;
   }).join("");
-  $$(".project",$("#projects-list")).forEach((node,i)=>observeReveal(node,Math.min(i*60,400)));
+  setupProjectMotion();
 }
 function renderStack() {
   $("#stack-list").innerHTML=PORTFOLIO_DATA.stack.map((group,g)=>`<section class="stack-group"><h3 class="stack-category">${esc(group.category)}</h3>
     <div class="skill-items">${group.skills.map((skill,i)=>{const id=`skill-note-${g}-${i}`;return `<div class="skill">
       <button class="skill-trigger" type="button" aria-expanded="false" aria-controls="${id}"><span class="skill-name">${esc(skill.name)}</span><span class="disclosure" aria-hidden="true">▸</span></button>
       <div class="skill-note" id="${id}" aria-hidden="true" inert><div class="disclosure-inner"><p>${esc(skill.note)}</p></div></div></div>`;}).join("")}</div></section>`).join("");
-  $$(".stack-group",$("#stack-list")).forEach((node,i)=>observeReveal(node,Math.min(i*60,400)));
-  $$(".skill",$("#stack-list")).forEach((node,i)=>observeReveal(node,Math.min(i*60,400)));
+  setupStackMotion();
 }
 function setTheme(theme,animate=false) {
   const value=theme==="light"?"light":"dark";
-  if(animate&&!reduced()){
-    document.documentElement.classList.add("theme-transition");
-    window.setTimeout(()=>document.documentElement.classList.remove("theme-transition"),220);
-  }
-  document.documentElement.dataset.theme=value;
+  if(animate&&motionReady()){
+    gsap.killTweensOf(document.body);
+    gsap.timeline().to(document.body,{opacity:0.82,duration:0.09,ease:"power1.out"})
+      .add(()=>{document.documentElement.dataset.theme=value;})
+      .to(document.body,{opacity:1,duration:0.16,ease:"power1.out"});
+  }else document.documentElement.dataset.theme=value;
   try{localStorage.setItem("portfolio_theme",value);}catch{}
   $("#theme-toggle").textContent=value==="dark"?"Light mode":"Dark mode";
   $("#theme-toggle").setAttribute("aria-label",`Switch to ${value==="dark"?"light":"dark"} theme`);
@@ -261,33 +300,23 @@ function drawPalette(){
 function openPalette(){
   if(!backdrop.hidden){
     if(!backdrop.classList.contains("is-open")){
-      clearTimeout(paletteCloseTimer);
-      backdrop.classList.add("is-open");
+      paletteMotion.timeline?.kill();backdrop.classList.add("is-open");
+      if(motionReady()){gsap.to(backdrop,{opacity:1,duration:0.18,ease:"power2.out"});gsap.to(palette,{opacity:1,scale:1,duration:0.18,ease:"power2.out"});}
       search.focus();
-    }
-    return;
+    }return;
   }
-  clearTimeout(paletteCloseTimer);
-  priorFocus=document.activeElement;
-  backdrop.hidden=false;
-  search.value="";
-  selected=0;
-  drawPalette();
-  if(reduced())backdrop.classList.add("is-open");
-  else requestAnimationFrame(()=>backdrop.classList.add("is-open"));
+  paletteMotion.timeline?.kill();priorFocus=document.activeElement;backdrop.hidden=false;search.value="";selected=0;drawPalette();backdrop.classList.add("is-open");
+  if(motionReady()){
+    gsap.set(backdrop,{opacity:0});gsap.set(palette,{opacity:0,scale:0.96});
+    paletteMotion.timeline=gsap.timeline().to(backdrop,{opacity:1,duration:0.18,ease:"power2.out"},0).to(palette,{opacity:1,scale:1,duration:0.18,ease:"power2.out"},0);
+  }else{backdrop.style.opacity="1";palette.style.opacity="1";palette.style.transform="none";}
   search.focus();
 }
 function closePalette(){
-  if(backdrop.hidden)return;
-  backdrop.classList.remove("is-open");
-  const finish=()=>{
-    if(backdrop.classList.contains("is-open"))return;
-    backdrop.hidden=true;
-    priorFocus?.focus?.();
-    priorFocus=null;
-  };
-  if(reduced())finish();
-  else paletteCloseTimer=window.setTimeout(finish,190);
+  if(backdrop.hidden)return;paletteMotion.timeline?.kill();backdrop.classList.remove("is-open");
+  const finish=()=>{if(backdrop.classList.contains("is-open"))return;backdrop.hidden=true;if(!motionReady()){backdrop.style.opacity="";palette.style.opacity="";palette.style.transform="";}priorFocus?.focus?.();priorFocus=null;};
+  if(motionReady())paletteMotion.timeline=gsap.timeline({onComplete:finish}).to(palette,{opacity:0,scale:0.96,duration:0.14,ease:"power2.in"},0).to(backdrop,{opacity:0,duration:0.14,ease:"power2.in"},0);
+  else finish();
 }
 function jump(id){closePalette();document.getElementById(id).scrollIntoView({behavior:reduced()?"auto":"smooth"});}
 function external(url){if(validUrl(url))window.open(validUrl(url),"_blank","noopener,noreferrer");}
@@ -305,15 +334,14 @@ function paletteKeydown(e){
   }
 }
 document.addEventListener("click",e=>{
-  const trigger=e.target.closest(".project-trigger,.skill-trigger");
-  if(trigger){
-    const panel=document.getElementById(trigger.getAttribute("aria-controls"));
-    const opening=trigger.getAttribute("aria-expanded")!=="true";
-    trigger.setAttribute("aria-expanded",String(opening));
-    panel.classList.toggle("is-open",opening);
-    panel.setAttribute("aria-hidden",String(!opening));
-    panel.inert=!opening;
-  }
+  const trigger=e.target.closest(".project-trigger,.skill-trigger");if(!trigger)return;
+  const panel=document.getElementById(trigger.getAttribute("aria-controls"));if(!panel)return;
+  const opening=trigger.getAttribute("aria-expanded")!=="true";
+  trigger.setAttribute("aria-expanded",String(opening));panel.setAttribute("aria-hidden",String(!opening));panel.inert=!opening;panel.style.overflow="hidden";
+  if(!motionReady()){panel.style.height=opening?"auto":"0px";panel.classList.toggle("is-open",opening);return;}
+  gsap.killTweensOf(panel);
+  if(opening){panel.classList.add("is-open");gsap.set(panel,{height:0});gsap.to(panel,{height:panel.scrollHeight,duration:0.35,ease:"power2.out",onComplete:()=>{panel.style.height="auto";}});}
+  else{gsap.set(panel,{height:panel.scrollHeight});gsap.to(panel,{height:0,duration:0.35,ease:"power2.out",onComplete:()=>panel.classList.remove("is-open")});}
 });
 $("#profile-actions").addEventListener("click",e=>{if(e.target.closest("[data-copy-email]"))copyEmail();});
 $("#theme-toggle").addEventListener("click",toggleTheme);
@@ -333,6 +361,7 @@ document.addEventListener("keydown",e=>{
   else if(e.key.toLowerCase()==="k")scrollBy({top:-120,behavior:reduced()?"auto":"smooth"});
 });
 try{setTheme(localStorage.getItem("portfolio_theme")==="light"?"light":"dark");}catch{setTheme("dark");}
-setupScrollObserver();renderHeroHeadline();
-renderProfile();renderExperience();renderProjects();renderStack();
+renderHeroHeadline();renderProfile();setupHeroMotion();
+renderExperience();renderProjects();renderStack();
+setupSectionMotion("projects");setupSectionMotion("experience");setupSectionMotion("stack");setupSectionMotion("connect");setupConnectMotion();setupMicroHoverMotion();
 $("#year").textContent=new Date().getFullYear();tickClock();setInterval(tickClock,1000);

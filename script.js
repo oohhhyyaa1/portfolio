@@ -116,8 +116,13 @@ function setupSectionMotion(id){
   createMotionScope(`header-${id}`,section,cleanups=>{
     const kicker=$(".section-kicker",section), heading=$(".section-heading h2",section)||$("#connect-title",section);
     if(kicker)gsap.fromTo(kicker,{opacity:0,y:30},{opacity:1,y:0,duration:0.65,ease:"power3.out",scrollTrigger:{trigger:kicker,start:"top 85%",once:true}});
-    if(heading)gsap.fromTo(heading,{opacity:0,y:30},{opacity:1,y:0,duration:0.7,delay:0.15,ease:"power3.out",scrollTrigger:{trigger:heading,start:"top 85%",once:true}});
-    const st=ScrollTrigger.create({trigger:section,start:"top 42%",end:"bottom 42%",onEnter:()=>setActiveNav(id),onEnterBack:()=>setActiveNav(id)});
+    if(heading&&id!=="connect")gsap.fromTo(heading,{opacity:0,y:30},{opacity:1,y:0,duration:0.7,delay:0.15,ease:"power3.out",scrollTrigger:{trigger:heading,start:"top 85%",once:true}});
+    const st=ScrollTrigger.create({
+      trigger:section,start:"top 42%",end:"bottom 42%",
+      onEnter:()=>setActiveNav(id),onEnterBack:()=>setActiveNav(id),
+      onLeave:()=>{if($(".main-nav a[aria-current='location']")?.hash===`#${id}`)setActiveNav("");},
+      onLeaveBack:()=>{if($(".main-nav a[aria-current='location']")?.hash===`#${id}`)setActiveNav("");}
+    });
     cleanups.push(()=>st.kill());
   });
 }

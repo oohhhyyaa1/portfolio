@@ -6,7 +6,7 @@ const PORTFOLIO_DATA = {
     availability: "Available for opportunities",
     bio: "I build responsive, detail-focused web interfaces with an emphasis on clean structure, thoughtful interaction, and accessible user experiences. I enjoy turning ideas into polished products using modern browser technologies and practical design systems.",
     email: "rayyananwar000@email.com",
-    links: { github: "https://github.com/RAYYAN-HTML", linkedin: "", twitter: "", resume: "" }
+    links: { github: "https://github.com/oohhhyyaa1", linkedin: "", twitter: "", resume: "" }
   },
   experience: [{
     role: "Student & Independent Developer",
@@ -30,20 +30,22 @@ const PORTFOLIO_DATA = {
       liveUrl: "https://oohhhyyaa1.github.io/portfolio/", repoUrl: "https://github.com/oohhhyyaa1/portfolio"
     },
     {
-      name: "Emotion Detection Interface", period: "Personal exploration",
-      summary: "An experimental web interface exploring emotion detection with a distinctive visual direction.",
-      problem: "An interactive concept needs to communicate system state without distracting from its core experience.",
-      solution: "Explored a responsive web layout with a high-contrast, technology-inspired visual language and focused interaction states.",
-      impact: "A practical exercise in visual hierarchy, interface feedback, and front-end presentation.",
-      tags: ["HTML", "CSS", "JavaScript"], liveUrl: "", repoUrl: ""
+      name: "Diagnosys", period: "Personal project",
+      summary: "A local-first desktop diagnostic application for investigating PC performance, thermals, storage health, and network instability.",
+      problem: "Performance troubleshooting often relies on opaque scores or generic thresholds that do not reflect an individual device.",
+      solution: "Built an evidence-first diagnostic workflow with personal baselines, explainable findings, and read-only hardware health checks.",
+      impact: "A deterministic monitoring and investigation tool that keeps measurements and incident history local to the device.",
+      tags: ["Desktop", "Diagnostics", "Local-first", "Monitoring"],
+      liveUrl: "", repoUrl: "https://github.com/oohhhyyaa1/diagnosys"
     },
     {
-      name: "Interactive Portfolio Concepts", period: "Personal exploration",
-      summary: "Visual experiments exploring themed portfolio layouts and browser interactions.",
-      problem: "A portfolio can communicate personality while keeping navigation and content easy to understand.",
-      solution: "Experimented with themed layouts, responsive components, and small JavaScript interactions before consolidating the experience into a focused presentation.",
-      impact: "Built experience iterating on visual systems and balancing expressive design with usability.",
-      tags: ["HTML", "CSS", "JavaScript", "UI Design"], liveUrl: "", repoUrl: ""
+      name: "The Games | Olympic Stories", period: "Personal project",
+      summary: "A responsive multi-page Olympic-themed educational website covering events, athletes, history, and news.",
+      problem: "Olympic information spans multiple topics and needs clear navigation across a content-rich experience.",
+      solution: "Created a multi-route site with responsive layouts, accessible interactive components, and a structured content experience.",
+      impact: "A deployed educational fan project with dedicated routes for games, athletes, history, gallery, and contact.",
+      tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      liveUrl: "https://oohhhyyaa1.github.io/Olympic-clone/", repoUrl: "https://github.com/oohhhyyaa1/Olympic-clone"
     }
   ],
   stack: [

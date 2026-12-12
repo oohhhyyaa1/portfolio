@@ -49,7 +49,7 @@ kbd{border-radius:var(--box-radius)}
 .hero-word-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
 .hero-word{display:inline-block;transform:translateY(115%);animation:hero-word-rise .68s cubic-bezier(.2,.75,.25,1) both}
 @keyframes hero-word-rise{to{transform:translateY(0)}}
-.hero-fade{opacity:0;animation:hero-fade-in .5s ease-out both}
+.hero-fade{opacity:0;transform:translateY(12px);animation:hero-fade-in .5s ease-out both}
 @keyframes hero-fade-in{to{opacity:1;transform:translateY(0)}}
 .motion-enabled .reveal{opacity:0;transform:translateY(24px);transition:opacity .62s ease,transform .62s ease}
 .motion-enabled .reveal.is-visible{opacity:1;transform:translateY(0)}

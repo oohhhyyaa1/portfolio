@@ -25,9 +25,9 @@ test("loads GSAP in order and renders the portfolio without page errors", async 
   page.on("pageerror", error => errors.push(error.message));
   await page.reload({ waitUntil: "networkidle" });
   expect(await page.evaluate(() => Boolean(window.gsap && window.ScrollTrigger))).toBe(true);
-  await expect(page.locator(".project")).toHaveCount(3);
+  await expect(page.locator(".project")).toHaveCount(13);
   await expect(page.locator(".timeline-item")).toHaveCount(1);
-  await expect(page.locator(".stack-group")).toHaveCount(5);
+  await expect(page.locator(".stack-group")).toHaveCount(7);
   expect(errors).toEqual([]);
   await revealPageForScreenshot(page);
   await page.screenshot({ path: "test-results/desktop-home.png", fullPage: true });
@@ -106,7 +106,7 @@ test("reduced-motion preference skips GSAP and leaves all content visible", asyn
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(BASE, { waitUntil: "networkidle" });
   expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
-  expect(await page.evaluate(() => document.querySelectorAll(".project").length)).toBe(3);
+  expect(await page.evaluate(() => document.querySelectorAll(".project").length)).toBe(13);
   for (const selector of [".project", ".timeline-item", ".stack-group", "#connect-title"]) {
     await expect(page.locator(selector).first()).toBeVisible();
     const opacity = await page.locator(selector).first().evaluate(el => getComputedStyle(el).opacity);

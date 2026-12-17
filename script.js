@@ -1,83 +1,418 @@
 const PORTFOLIO_DATA = {
-  profile: {
-    name: "Rayyan Anwar",
-    title: "Front-End Developer & UI Engineer",
-    location: "Pakistan",
-    availability: "Available for opportunities",
-    bio: "I build responsive, detail-focused web interfaces with an emphasis on clean structure, thoughtful interaction, and accessible user experiences. I enjoy turning ideas into polished products using modern browser technologies and practical design systems.",
-    email: "rayyananwar000@email.com",
-    links: { github: "https://github.com/oohhhyyaa1", linkedin: "", twitter: "", resume: "" }
+  "profile": {
+    "name": "Rayyan Anwar",
+    "title": "Front-End Developer & UI Engineer",
+    "location": "Pakistan",
+    "availability": "Available for opportunities",
+    "bio": "I build web interfaces, Android apps and Windows tools, from a phone that works as a PC steering wheel to a scholarship portal for students. I care about clean structure, thoughtful interaction and accessible design.",
+    "email": "rayyananwar000@gmail.com",
+    "links": {
+      "github": "https://github.com/oohhhyyaa1",
+      "linkedin": "",
+      "twitter": "",
+      "resume": ""
+    }
   },
-  experience: [{
-    role: "Student & Independent Developer",
-    organization: "Independent learning and personal projects",
-    period: "Ongoing",
-    location: "Pakistan",
-    highlights: [
-      "Developing front-end projects with semantic HTML, responsive CSS, and modern JavaScript.",
-      "Exploring interface design, prototyping, and practical full-stack fundamentals through hands-on work."
-    ],
-    tags: ["HTML", "CSS", "JavaScript", "Figma"]
-  }],
-  projects: [
+  "experience": [
     {
-      name: "Portfolio Website", period: "Personal project",
-      summary: "A focused portfolio presenting development work through a compact terminal-inspired interface.",
-      problem: "The earlier portfolio mixed professional content with a simulated account flow, novelty interactions, and competing page designs.",
-      solution: "Rebuilt the experience around a single entry point, clear information hierarchy, reusable data-driven sections, and lightweight browser-native interactions.",
-      impact: "A simpler portfolio structure that makes skills, projects, and contact details easier to find.",
-      tags: ["HTML", "CSS", "Vanilla JavaScript"],
-      liveUrl: "https://oohhhyyaa1.github.io/portfolio/", repoUrl: "https://github.com/oohhhyyaa1/portfolio"
-    },
-    {
-      name: "Diagnosys", period: "Personal project",
-      summary: "A local-first desktop diagnostic application for investigating PC performance, thermals, storage health, and network instability.",
-      problem: "Performance troubleshooting often relies on opaque scores or generic thresholds that do not reflect an individual device.",
-      solution: "Built an evidence-first diagnostic workflow with personal baselines, explainable findings, and read-only hardware health checks.",
-      impact: "A deterministic monitoring and investigation tool that keeps measurements and incident history local to the device.",
-      tags: ["Desktop", "Diagnostics", "Local-first", "Monitoring"],
-      liveUrl: "", repoUrl: "https://github.com/oohhhyyaa1/diagnosys"
-    },
-    {
-      name: "The Games | Olympic Stories", period: "Personal project",
-      summary: "A responsive multi-page Olympic-themed educational website covering events, athletes, history, and news.",
-      problem: "Olympic information spans multiple topics and needs clear navigation across a content-rich experience.",
-      solution: "Created a multi-route site with responsive layouts, accessible interactive components, and a structured content experience.",
-      impact: "A deployed educational fan project with dedicated routes for games, athletes, history, gallery, and contact.",
-      tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-      liveUrl: "https://oohhhyyaa1.github.io/Olympic-clone/", repoUrl: "https://github.com/oohhhyyaa1/Olympic-clone"
+      "role": "Student & Independent Developer",
+      "organization": "Independent learning and personal projects",
+      "period": "Ongoing",
+      "location": "Pakistan",
+      "highlights": [
+        "Developing front-end projects with semantic HTML, responsive CSS, and modern JavaScript.",
+        "Building Android apps in Kotlin and Windows tools in Rust, C++ and Python.",
+        "Exploring interface design, prototyping, and practical full-stack fundamentals through hands-on work."
+      ],
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Kotlin",
+        "C++",
+        "Rust",
+        "Figma"
+      ]
     }
   ],
-  stack: [
-    { category: "Frontend", skills: [
-      { name: "HTML", note: "Used across web projects to structure accessible pages and application interfaces." },
-      { name: "CSS", note: "Used for responsive layouts, custom visual systems, component styling, and motion. The System32 Vencord theme is a hands-on example." },
-      { name: "JavaScript", note: "Used to build browser interactions and dynamic web experiences." },
-      { name: "React", note: "Used in the Expense Tracker project, built from a Create React App foundation." }
-    ]},
-    { category: "Backend & Data", skills: [
-      { name: "PHP", note: "Server-side web development and dynamic application fundamentals." },
-      { name: "Laravel", note: "Used in the Courier Management System repository." },
-      { name: "SQL / MySQL", note: "Database fundamentals for storing and working with application data." }
-    ]},
-    { category: "Java & Apps", skills: [
-      { name: "Java", note: "Used in Android and desktop application projects." },
-      { name: "JavaFX", note: "Used to build the interface for the Smart Lost & Found Recovery System." },
-      { name: "Android", note: "Worked with native Android development in the QuipSwap project." },
-      { name: "Maven", note: "Used to build and run the JavaFX desktop project." }
-    ]},
-    { category: "Design & CMS", skills: [
-      { name: "Figma", note: "Used to explore layouts, organize interface ideas, and prototype user flows." },
-      { name: "WordPress", note: "Website creation and content management." }
-    ]},
-    { category: "UI Libraries", skills: [
-      { name: "Bootstrap", note: "A front-end toolkit for responsive layouts and reusable interface components." },
-      { name: "Tailwind CSS", note: "Utility-first styling for building responsive interfaces." },
-      { name: "Swiper.js", note: "A touch-enabled slider and carousel library for web interfaces." },
-      { name: "GoodAlert", note: "A JavaScript alert library used for clearer interface feedback." }
-    ]}
+  "projects": [
+    {
+      "name": "Virtual Steering",
+      "period": "Personal project",
+      "summary": "An Android phone becomes a steering wheel, flight yoke and pedals for PC games.",
+      "problem": "A real wheel and pedal set is expensive hardware for casual sim and racing games.",
+      "solution": "A Kotlin phone app talks to a C++ PC program over USB, Wi-Fi or Bluetooth.",
+      "impact": "The PC sees an ordinary Xbox 360 controller, so games need no special support.",
+      "tags": [
+        "Kotlin",
+        "C++",
+        "Android",
+        "Windows"
+      ],
+      "liveUrl": "https://github.com/oohhhyyaa1/virtual-steering/releases/latest",
+      "repoUrl": "https://github.com/oohhhyyaa1/virtual-steering",
+      "image": "assets/shots/wheel-car.jpg"
+    },
+    {
+      "name": "MouseHelper",
+      "period": "Personal project",
+      "summary": "A tiny Windows tray app for per-game mouse profiles, made for cheap 5-button mice.",
+      "problem": "Budget wireless mice come without software for switching settings between games.",
+      "solution": "A Rust tray app owns the profiles; the settings window is a separate program opened on demand.",
+      "impact": "The tray app uses a couple of megabytes of memory and almost no CPU.",
+      "tags": [
+        "Rust",
+        "Windows",
+        "egui"
+      ],
+      "liveUrl": "https://github.com/oohhhyyaa1/MouseHelper/releases/latest",
+      "repoUrl": "https://github.com/oohhhyyaa1/MouseHelper",
+      "image": "assets/shots/mousehelper.jpg"
+    },
+    {
+      "name": "The Games | Olympic Stories",
+      "period": "Personal project",
+      "summary": "A responsive multi-page Olympic-themed educational website.",
+      "problem": "Olympic information spans many topics and needs clear navigation.",
+      "solution": "Rebuilt with Next.js, React, strict TypeScript and Tailwind CSS.",
+      "impact": "A deployed fan project with routes for games, athletes, history and gallery.",
+      "tags": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "liveUrl": "https://oohhhyyaa1.github.io/Olympic-clone/",
+      "repoUrl": "https://github.com/oohhhyyaa1/Olympic-clone",
+      "image": "assets/shots/olympics.jpg"
+    },
+    {
+      "name": "System32 Anime",
+      "period": "Personal project",
+      "summary": "A dark anime-inspired theme for Vencord and Equicord.",
+      "problem": "The default Discord look leaves little room for personal style.",
+      "solution": "Built on System24 with muted red accents, subtle motion and reduced-motion support.",
+      "impact": "A single theme file that drops into the themes folder.",
+      "tags": [
+        "CSS",
+        "Vencord"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/oohhhyyaa1/system32-vencord",
+      "image": "assets/shots/system32.jpg"
+    },
+    {
+      "name": "ChiperChat",
+      "period": "Personal project",
+      "summary": "Real-time chat rooms without accounts.",
+      "problem": "Quick conversations should not need a sign-up.",
+      "solution": "WebSockets with Socket.IO, shareable room codes and rate limiting.",
+      "impact": "Typing indicators and member lists; messages are not stored or encrypted.",
+      "tags": [
+        "JavaScript",
+        "Node.js",
+        "Socket.IO"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/oohhhyyaa1/ChiperChat",
+      "image": "assets/shots/chiperchat.jpg"
+    },
+    {
+      "name": "FoodHub Restaurant",
+      "period": "University project",
+      "summary": "A responsive restaurant website with a browser cart.",
+      "problem": "A restaurant needs an online menu and ordering flow.",
+      "solution": "Static HTML, Tailwind CSS and JavaScript with menu filtering and reservation checks.",
+      "impact": "A deployed university project.",
+      "tags": [
+        "HTML",
+        "Tailwind CSS",
+        "JavaScript"
+      ],
+      "liveUrl": "https://oohhhyyaa1.github.io/resturant-website/",
+      "repoUrl": "https://github.com/oohhhyyaa1/resturant-website",
+      "image": "assets/shots/foodhub.jpg"
+    },
+    {
+      "name": "Algorythm",
+      "period": "3rd semester DSA project",
+      "summary": "A native Qt desktop studio for learning algorithms step by step.",
+      "problem": "Algorithms are hard to picture from static code and diagrams.",
+      "solution": "Animated sorting, searching, data structure and graph labs with synchronized explanations.",
+      "impact": "Learners can predict the next step and get feedback tied to the real trace.",
+      "tags": [
+        "C++",
+        "Qt 6",
+        "QML"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/oohhhyyaa1/algorythm",
+      "image": "assets/shots/algorythm.jpg"
+    },
+    {
+      "name": "Algorythm CLI",
+      "period": "Personal project",
+      "summary": "An interactive terminal studio for exploring algorithms and data structures.",
+      "problem": "Watching an algorithm run is easier to follow than reading its code.",
+      "solution": "C++17 with FTXUI, step-by-step playback, mouse and keyboard navigation.",
+      "impact": "Sorting, searching, data structure and graph studios in the terminal.",
+      "tags": [
+        "C++",
+        "FTXUI",
+        "CMake"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/oohhhyyaa1/algorithm_simulator",
+      "image": "assets/shots/algorythm-cli.jpg"
+    },
+    {
+      "name": "ZAC Scholarships",
+      "period": "3rd semester project",
+      "summary": "A scholarship discovery portal for students in Pakistan.",
+      "problem": "Scholarship information is scattered and hard to verify.",
+      "solution": "Built search, filters and an admin review flow with SvelteKit and MySQL.",
+      "impact": "Only listings that are both verified and published appear to students.",
+      "tags": [
+        "SvelteKit",
+        "TypeScript",
+        "MySQL",
+        "Tailwind CSS"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/oohhhyyaa1/ZAC_Scholarships"
+    },
+    {
+      "name": "Diagnosys",
+      "period": "Personal project",
+      "summary": "A local-first desktop diagnostic app for PC performance, thermals, storage health and network instability.",
+      "problem": "Troubleshooting often relies on opaque scores or generic thresholds.",
+      "solution": "Built an evidence-first workflow with personal baselines and read-only health checks.",
+      "impact": "Measurements and incident history stay on the device.",
+      "tags": [
+        "Python",
+        "Diagnostics",
+        "Local-first"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/oohhhyyaa1/diagnosys"
+    },
+    {
+      "name": "SiteLedger",
+      "period": "Personal project",
+      "summary": "An offline-first Android app for construction-site attendance, wages and accounts.",
+      "problem": "Site records need to work without an internet connection.",
+      "solution": "Spreadsheet-style attendance, wage balances and supplier accounts stored on the phone.",
+      "impact": "The ledger moves to another phone as a backup file.",
+      "tags": [
+        "Kotlin",
+        "Android",
+        "Offline-first"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/oohhhyyaa1/construction_managment"
+    },
+    {
+      "name": "Courier Management System",
+      "period": "Team project",
+      "summary": "A Laravel web application for managing couriers.",
+      "problem": "Courier records, agents and users need to be handled in one place.",
+      "solution": "Built with Laravel, Blade templates and authentication.",
+      "impact": "A team project covering server-side web development end to end.",
+      "tags": [
+        "PHP",
+        "Laravel",
+        "Blade"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/oohhhyyaa1/courier-management-system"
+    },
+    {
+      "name": "Hybrid Bridging",
+      "period": "Personal project",
+      "summary": "A client-side Fabric mod for Minecraft 1.21.1 block placement.",
+      "problem": "Vanilla placement can miss while bridging.",
+      "solution": "Adds a validated fallback search only when vanilla placement misses.",
+      "impact": "Does not increase reach or change movement.",
+      "tags": [
+        "Java",
+        "Fabric",
+        "Minecraft"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/oohhhyyaa1/bridging-mod"
+    }
+  ],
+  "stack": [
+    {
+      "category": "Frontend",
+      "skills": [
+        {
+          "name": "HTML",
+          "note": "Used across web projects to structure accessible pages and application interfaces."
+        },
+        {
+          "name": "CSS",
+          "note": "Used for responsive layouts, custom visual systems, component styling, and motion. The System32 Vencord theme is a hands-on example."
+        },
+        {
+          "name": "JavaScript",
+          "note": "Used to build browser interactions and dynamic web experiences."
+        },
+        {
+          "name": "React",
+          "note": "Used in the Olympic Stories site with Next.js."
+        },
+        {
+          "name": "Svelte / SvelteKit",
+          "note": "ZAC Scholarships."
+        },
+        {
+          "name": "Next.js",
+          "note": "The Olympic Stories site."
+        }
+      ]
+    },
+    {
+      "category": "Backend & Data",
+      "skills": [
+        {
+          "name": "PHP",
+          "note": "Server-side web development and dynamic application fundamentals."
+        },
+        {
+          "name": "Laravel",
+          "note": "Used in the Courier Management System repository."
+        },
+        {
+          "name": "SQL / MySQL",
+          "note": "Database fundamentals for storing and working with application data."
+        },
+        {
+          "name": "Node.js",
+          "note": "The ChiperChat server."
+        },
+        {
+          "name": "Socket.IO",
+          "note": "Real-time messaging in ChiperChat."
+        }
+      ]
+    },
+    {
+      "category": "Java & Apps",
+      "skills": [
+        {
+          "name": "Java",
+          "note": "Used in Android and desktop application projects."
+        },
+        {
+          "name": "JavaFX",
+          "note": "Used to build the interface for the Smart Lost & Found Recovery System."
+        },
+        {
+          "name": "Android",
+          "note": "Native apps including Virtual Steering and SiteLedger."
+        },
+        {
+          "name": "Maven",
+          "note": "Used to build and run the JavaFX desktop project."
+        }
+      ]
+    },
+    {
+      "category": "Systems & Desktop",
+      "skills": [
+        {
+          "name": "C++",
+          "note": "Virtual Steering PC program and the Algorythm studio."
+        },
+        {
+          "name": "Kotlin",
+          "note": "Virtual Steering phone app and SiteLedger."
+        },
+        {
+          "name": "Rust",
+          "note": "MouseHelper, a small Windows tray app."
+        },
+        {
+          "name": "Python",
+          "note": "Diagnosys, a local PC diagnostic tool."
+        },
+        {
+          "name": "TypeScript",
+          "note": "ZAC Scholarships and Olympic Stories."
+        },
+        {
+          "name": "Qt / QML",
+          "note": "The Algorythm desktop studio."
+        },
+        {
+          "name": "Jetpack Compose",
+          "note": "The SiteLedger Android app."
+        },
+        {
+          "name": "Fabric & Forge",
+          "note": "Minecraft mods: Hybrid Bridging and AutoFisher."
+        }
+      ]
+    },
+    {
+      "category": "Design & CMS",
+      "skills": [
+        {
+          "name": "Figma",
+          "note": "Used to explore layouts, organize interface ideas, and prototype user flows."
+        },
+        {
+          "name": "WordPress",
+          "note": "Website creation and content management."
+        }
+      ]
+    },
+    {
+      "category": "UI Libraries",
+      "skills": [
+        {
+          "name": "Bootstrap",
+          "note": "A front-end toolkit for responsive layouts and reusable interface components."
+        },
+        {
+          "name": "Tailwind CSS",
+          "note": "Utility-first styling for building responsive interfaces."
+        },
+        {
+          "name": "Swiper.js",
+          "note": "A touch-enabled slider and carousel library for web interfaces."
+        },
+        {
+          "name": "GoodAlert",
+          "note": "A JavaScript alert library used for clearer interface feedback."
+        }
+      ]
+    },
+    {
+      "category": "Tools",
+      "skills": [
+        {
+          "name": "Git & GitHub",
+          "note": "Version control for every project here."
+        },
+        {
+          "name": "GitHub Actions",
+          "note": "Build and release checks, for example in MouseHelper."
+        },
+        {
+          "name": "CMake",
+          "note": "Builds the Algorythm projects."
+        },
+        {
+          "name": "Gradle",
+          "note": "Android apps and Minecraft mods."
+        }
+      ]
+    }
   ]
 };
+
 const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -216,16 +551,42 @@ function renderProjects() {
     const id=`project-detail-${i}`;
     const links=[p.liveUrl&&validUrl(p.liveUrl)?`<a href="${esc(validUrl(p.liveUrl))}" target="_blank" rel="noopener noreferrer">View live ↗</a>`:"",
       p.repoUrl&&validUrl(p.repoUrl)?`<a href="${esc(validUrl(p.repoUrl))}" target="_blank" rel="noopener noreferrer">Source code ↗</a>`:""].filter(Boolean).join("");
-    return `<article class="project"><button class="project-trigger" type="button" aria-expanded="false" aria-controls="${id}">
-      <span class="project-info"><span class="project-number">0${i+1} / PROJECT</span><span class="project-name">${esc(p.name)}</span><span class="project-summary">${esc(p.summary)}</span></span>
-      <span class="project-preview preview-art-${i%3}" aria-hidden="true"><span class="preview-top"><i></i><i></i><i></i></span><span class="preview-body"><span class="preview-main"><i class="preview-line bright"></i><i class="preview-line"></i><i class="preview-line short"></i></span><span class="preview-side"><i class="preview-tile"></i><i class="preview-tile"></i></span></span></span>
+    return `<article class="project" data-kind="${kindsOf(p).join(" ")}"><button class="project-trigger" type="button" aria-expanded="false" aria-controls="${id}">
+      <span class="project-info"><span class="project-number">${String(i+1).padStart(2,"0")} / PROJECT</span><span class="project-name">${esc(p.name)}</span><span class="project-summary">${esc(p.summary)}</span></span>
+      <span class="project-preview preview-art-${i%3}" aria-hidden="true">${p.image?`<img class="preview-shot" src="${esc(p.image)}" alt="" loading="lazy">`:""}<span class="preview-top"><i></i><i></i><i></i></span><span class="preview-body"><span class="preview-main"><i class="preview-line bright"></i><i class="preview-line"></i><i class="preview-line short"></i></span><span class="preview-side"><i class="preview-tile"></i><i class="preview-tile"></i></span></span></span>
       <span class="project-side"><span>${esc(p.period)}</span><span class="disclosure" aria-hidden="true">↗</span></span></button>
       <div class="project-drawer" id="${id}" aria-hidden="true" inert><div class="disclosure-inner"><div class="tag-list">${tags(p.tags)}</div>
+      ${p.image?`<img class="case-shot" src="${esc(p.image)}" alt="Screenshot of ${esc(p.name)}" width="1200" height="750" loading="lazy">`:""}
       <div class="case-grid"><div><h3>01 / The challenge</h3><p>${esc(p.problem)}</p></div>
       <div><h3>02 / The approach</h3><p>${esc(p.solution)}</p></div><div><h3>03 / The result</h3><p>${esc(p.impact)}</p></div></div>
       ${links?`<div class="project-links">${links}</div>`:""}</div></div></article>`;
   }).join("");
   setupProjectMotion();
+}
+// A project can belong to several types; they come from its tags.
+const KINDS = {
+  Web: ["SvelteKit","Next.js","PHP","HTML","CSS","Node.js"],
+  Desktop: ["Windows","Qt 6","FTXUI","Diagnostics"],
+  Android: ["Android"],
+  Mods: ["Minecraft","Vencord"]
+};
+function kindsOf(project){return Object.keys(KINDS).filter(k=>KINDS[k].some(t=>project.tags.includes(t)));}
+function filterProjects(kind){
+  let shown=0;
+  $$(".project").forEach(card=>{card.hidden=kind!=="All"&&!card.dataset.kind.split(" ").includes(kind);if(!card.hidden)shown++;});
+  $$("#project-filters button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.kind===kind)));
+  $("#project-count").textContent=`${String(shown).padStart(2,"0")} ${kind==="All"?"SELECTED":"SHOWN"}`;
+  window.ScrollTrigger?.refresh();
+}
+function setupFilters(){
+  $("#project-filters").innerHTML=["All",...Object.keys(KINDS)].map(kind=>`<button type="button" data-kind="${kind}" aria-pressed="${kind==="All"}">${kind}</button>`).join("");
+  $("#project-filters").addEventListener("click",e=>{const b=e.target.closest("button");if(b)filterProjects(b.dataset.kind);});
+  // Soft light that follows the pointer across a card.
+  $("#projects-list").addEventListener("pointermove",e=>{
+    const card=e.target.closest(".project");if(!card)return;
+    const r=card.getBoundingClientRect();
+    card.style.setProperty("--x",`${e.clientX-r.left}px`);card.style.setProperty("--y",`${e.clientY-r.top}px`);
+  });
 }
 function renderStack() {
   $("#stack-list").innerHTML=PORTFOLIO_DATA.stack.map((group,g)=>`<section class="stack-group"><h3 class="stack-category">${esc(group.category)}</h3>
@@ -282,6 +643,7 @@ function getDataActions(){
   const projectActions=PORTFOLIO_DATA.projects.map((project,i)=>[
     `Project: ${project.name}`,"Project",[project.summary,...project.tags].join(" "),
     ()=>{
+      filterProjects("All");
       const trigger=$$(".project-trigger")[i];
       if(trigger&&trigger.getAttribute("aria-expanded")!=="true")trigger.click();
       closePalette();
@@ -372,6 +734,6 @@ document.addEventListener("keydown",e=>{
 });
 try{setTheme(localStorage.getItem("portfolio_theme")==="light"?"light":"dark");}catch{setTheme("dark");}
 renderHeroHeadline();renderProfile();setupHeroMotion();
-renderExperience();renderProjects();renderStack();
+renderExperience();renderProjects();setupFilters();renderStack();
 setupSectionMotion("projects");setupSectionMotion("experience");setupSectionMotion("stack");setupSectionMotion("connect");setupConnectMotion();setupMicroHoverMotion();
 $("#year").textContent=new Date().getFullYear();tickClock();setInterval(tickClock,1000);

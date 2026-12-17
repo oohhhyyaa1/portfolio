@@ -62,3 +62,6 @@ Single-key shortcuts are ignored while typing in inputs, textareas, selects, or 
 - Project and skill details expand inline and expose state through `aria-expanded` and `aria-controls`.
 - The site respects `prefers-reduced-motion` and does not use Bootstrap, Font Awesome, or a JavaScript framework.
 - Add the final LinkedIn, X/Twitter, and resume URLs in `PORTFOLIO_DATA.profile.links` when available.
+
+- `motion.js`: scroll-speed animation
+- `scene.js`: Three.js background

@@ -4,7 +4,7 @@
   <script src="https://tinylytics.app/embed/-nxtcvz4Ew4HfYqkW_AU.js" defer></script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0a"><meta name="author" content="Rayyan Anwar">
-  <meta name="description" content="Rayyan Anwar is a front-end developer from Pakistan building thoughtful, accessible web interfaces and digital experiences. Explore projects at https://oohhhyyaa1.github.io/portfolio/.">
+  <meta name="description" content="Rayyan Anwar is a developer from Pakistan building web interfaces, Android apps and Windows tools. Explore projects at https://oohhhyyaa1.github.io/portfolio/.">
   <meta property="og:type" content="website"><meta property="og:title" content="Rayyan Anwar | Front-End Developer">
   <meta property="og:description" content="Explore Rayyan Anwar's developer portfolio, selected projects, and experiments in accessible web development.">
   <meta name="twitter:card" content="summary_large_image">
@@ -18,6 +18,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script type="module" src="scene.js"></script>
 </head>
 <body><a class="skip-link" href="#overview">Skip to content</a><div class="page-grain" aria-hidden="true"></div>
 <div class="shell">
@@ -45,6 +47,7 @@
 </section>
 <section class="section content-section" id="projects" aria-labelledby="projects-title">
   <div class="section-heading"><div><span class="section-kicker">01 / SELECTED WORK</span><h2 id="projects-title">A few things I've made<span class="heading-period">.</span></h2><p class="section-intro">Small experiments and projects built with curiosity and care.</p></div><span class="section-count" id="project-count"></span></div>
+  <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects by type"></div>
   <div class="project-list" id="projects-list"></div>
 </section>
 <section class="section content-section" id="experience" aria-labelledby="experience-title">
@@ -56,11 +59,11 @@
   <div class="stack-groups" id="stack-list"></div>
 </section>
 <section class="section connect-section" id="connect" aria-labelledby="connect-title">
-  <span class="section-kicker">04 / SAY HELLO</span><div class="connect-layout"><div><p class="connect-overline">HAVE SOMETHING IN MIND?</p><h2 id="connect-title">Let's make it<br><span>happen.</span></h2><p class="section-intro">Have an idea, an opportunity, or just want to talk about the web? My inbox is open.</p></div><div class="connect-card"><span class="aside-label">DROP ME A LINE</span><a class="email-cta" id="connect-email" href="mailto:rayyananwar000@email.com">rayyananwar000@email.com <span>↗</span></a><div class="social-links" id="social-links"></div></div></div>
+  <span class="section-kicker">04 / SAY HELLO</span><div class="connect-layout"><div><p class="connect-overline">HAVE SOMETHING IN MIND?</p><h2 id="connect-title">Let's make it<br><span>happen.</span></h2><p class="section-intro">Have an idea, an opportunity, or just want to talk about the web? My inbox is open.</p></div><div class="connect-card"><span class="aside-label">DROP ME A LINE</span><a class="email-cta" id="connect-email" href="mailto:rayyananwar000@gmail.com">rayyananwar000@gmail.com <span>↗</span></a><div class="social-links" id="social-links"></div></div></div>
 </section>
 </main>
-<div class="statusbar" aria-label="Terminal status bar"><span class="status-time" id="status-clock">PKT · UTC+5 --:--:--</span><span class="keyboard-hints">j / k scroll <i>·</i> ⌘K menu <i>·</i> t theme</span><a href="#overview" class="back-top">Back to top ↑</a></div>
-<footer class="footer"><a class="footer-brand" href="#overview" aria-label="Rayyan, back to overview">r<span>.</span></a><p>Designed &amp; built with care. <span>© <span id="year"></span> Rayyan Anwar</span></p><p>VANILLA HTML · CSS · JS</p></footer>
+<div class="statusbar" aria-label="Terminal status bar"><span class="status-time" id="status-clock">PKT · UTC+5 --:--:--</span><span class="keyboard-hints">j / k scroll <i>·</i> ⌘K menu <i>·</i> t theme</span><button class="text-button" id="motion" type="button" hidden></button><a href="#overview" class="back-top">Back to top ↑</a></div>
+<footer class="footer"><a class="footer-brand" href="#overview" aria-label="Rayyan, back to overview">r<span>.</span></a><p>Designed &amp; built with care. <span>© <span id="year"></span> Rayyan Anwar</span></p><p>HTML · CSS · JS · THREE.JS</p></footer>
 </div>
 <div class="palette-backdrop" id="palette-backdrop" hidden><section class="command-palette" id="command-palette" role="dialog" aria-modal="true" aria-labelledby="palette-title" aria-describedby="palette-help" tabindex="-1">
 <div class="palette-heading"><label id="palette-title" for="palette-search">Where would you like to go?</label><kbd>ESC</kbd></div><input id="palette-search" type="search" placeholder="Search a page or action…" autocomplete="off" spellcheck="false">

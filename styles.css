@@ -52,3 +52,31 @@ kbd{border-radius:var(--box-radius)}
   .project-drawer,.skill-note{transition:none!important}
   .main-nav a .underline{transition:none!important}
 }
+
+/* Screenshots and Three.js layers */
+.preview-shot{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:top left}
+.hero{isolation:isolate}
+.scroll-field{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:.42}
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:90;pointer-events:none}
+@media(max-width:680px){.scroll-field{opacity:.22}}
+.hero-shape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6}
+.portrait-monogram,.portrait-caption,.portrait-cross{z-index:1}
+
+/* Project filters, large screenshot, pointer light */
+.project-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.project-filters button{font:11px var(--mono);padding:6px 14px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--muted);cursor:pointer}
+.project-filters button:hover{border-color:var(--accent);color:var(--text)}
+.project-filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.project[hidden]{display:none}
+.project{position:relative}
+.project::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%)}
+.project:hover::after{opacity:1}
+.case-shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;margin:18px 0;border:1px solid var(--border);border-radius:6px;background:#111}
+
+/* Scroll-reactive skill band */
+.marquee{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;padding:16px 0;border-bottom:1px solid var(--border)}
+.marquee-track{display:flex;width:max-content;will-change:transform}
+.marquee span{font:22px var(--mono);white-space:nowrap;padding:0 18px;color:var(--muted)}
+.marquee span::after{content:"/";color:var(--accent);margin-left:36px}
+
+html,body{overflow-x:clip}

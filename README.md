@@ -1,67 +1,45 @@
-# Rayyan's Portfolio
+# Rayyan Anwar's portfolio
 
-A polished, terminal-influenced developer portfolio with editorial typography, a custom visual system, and vanilla HTML, CSS, and JavaScript. No build step or framework is required. It can be hosted directly on GitHub Pages.
+My developer portfolio: web, Android and Windows projects in a terminal-inspired design.
 
-## Live site
+**[Visit the live site](https://oohhhyyaa1.github.io/portfolio/)**
 
-https://oohhhyyaa1.github.io/portfolio/
+## Featured projects
 
-## Structure
+| [Virtual Steering](https://github.com/oohhhyyaa1/virtual-steering) | [MouseHelper](https://github.com/oohhhyyaa1/MouseHelper) |
+| --- | --- |
+| ![Virtual Steering car controls](assets/shots/wheel-car.jpg) | ![MouseHelper settings](assets/shots/mousehelper.jpg) |
+| Your Android phone as a steering wheel for PC games | Per-game mouse profiles for Windows |
+| **[Algorythm](https://github.com/oohhhyyaa1/algorythm)** | **[Olympic Stories](https://github.com/oohhhyyaa1/Olympic-clone)** |
+| ![Algorythm dashboard](assets/shots/algorythm.jpg) | ![Olympic Stories home page](assets/shots/olympics.jpg) |
+| A desktop studio for learning algorithms | A multi-page Next.js fan site |
 
-- `index.html`: page structure, metadata, and Tinylytics embed.
-- `styles.css`: design tokens, layout, themes, responsive styles, and reduced-motion support.
-- `script.js`: `PORTFOLIO_DATA`, rendering, theme persistence, live clock, expandable details, and command palette.
+## What's on the site
 
-## Run locally
+- Projects you can filter by Web, Desktop, Android or Mods
+- Skills, each with a short note on how I've used it
+- A command palette (`Ctrl+K` or `⌘K`) and light and dark themes
+- A Three.js background and animation that reacts to your scrolling
 
-Open `index.html` in a browser, or run a static server:
+## Built with
+
+Plain HTML, CSS and JavaScript, plus [GSAP](https://gsap.com/) and [Three.js](https://threejs.org/). There is no build step. It is hosted on GitHub Pages.
+
+## Run it locally
 
 ```sh
-python3 -m http.server 8000
+python -m http.server 8000
 ```
 
-Visit http://localhost:8000.
+Then open http://localhost:8000.
 
-## Deploy to GitHub Pages
+## Project layout
 
-1. Push the repository to GitHub.
-2. Open **Settings → Pages**.
-3. Select **Deploy from a branch**, choose `master` and the repository root.
-4. Save to publish the site.
-
-## Update content
-
-Edit the `PORTFOLIO_DATA` object at the top of `script.js`:
-
-- `profile`: name, role, location, availability, bio, email, and links.
-- `experience`: timeline entries with role, organization, period, location, highlights, and tags.
-- `projects`: case studies with summary, problem, solution, impact, tags, and optional live/source URLs.
-- `stack`: skill categories and concise notes on how each tool is used.
-
-Use an empty string for optional links that are not ready. Only valid HTTP(S) links are rendered.
-
-## Keyboard shortcuts
-
-| Shortcut | Action |
+| File | Purpose |
 | --- | --- |
-| `⌘K` / `Ctrl+K` | Open command palette |
-| `/` | Open command palette |
-| `↑` / `↓` | Move through palette results |
-| `Enter` | Run selected command |
-| `Esc` | Close palette |
-| `j` / `k` | Scroll down / up |
-| `t` | Toggle dark / light theme |
-
-Single-key shortcuts are ignored while typing in inputs, textareas, selects, or editable content.
-
-## Notes
-
-- Dark mode is the default. Theme preference is stored as `portfolio_theme` in localStorage.
-- The local clock uses the `Asia/Karachi` time zone (PKT, UTC+5).
-- The command palette traps focus while open and restores focus when closed.
-- Project and skill details expand inline and expose state through `aria-expanded` and `aria-controls`.
-- The site respects `prefers-reduced-motion` and does not use Bootstrap, Font Awesome, or a JavaScript framework.
-- Add the final LinkedIn, X/Twitter, and resume URLs in `PORTFOLIO_DATA.profile.links` when available.
-
-- `motion.js`: scroll-speed animation
-- `scene.js`: Three.js background
+| `index.html` | Page structure |
+| `styles.css` | Themes and layout |
+| `script.js` | Content (`PORTFOLIO_DATA`), rendering and controls |
+| `motion.js` | Scroll-speed animation |
+| `scene.js` | Three.js background |
+| `tests/` | Browser tests, run by GitHub Actions |
